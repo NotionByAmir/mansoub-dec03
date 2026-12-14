@@ -594,8 +594,8 @@
       title: 'معادلة <bdi dir="ltr" class="mono-tabular">5</bdi>: بحوث العمليات <bdi dir="ltr" class="ltr-inline">(HiGHS)</bdi>',
       desc: 'إنتاج <bdi dir="ltr" class="mono-tabular">3</bdi> حزم مثلى تحت قيد الفائض الأولي <bdi dir="ltr" class="ltr-token">(&ge; 5.0%)</bdi> وسقف <bdi dir="ltr" class="ltr-token">GFN</bdi> <bdi dir="ltr" class="ltr-token">(&le; 34.0%)</bdi> وسقف <bdi dir="ltr" class="mono-tabular">69.5%</bdi>.',
       formula: 'min (w<sub>1</sub>&times;d<sub>t</sub> + w<sub>2</sub>&times;&pi;<sub>t</sub>) &nbsp;s.t.&nbsp; PB &ge; 5.0%, GFN &le; 34.0%',
-      inspectorText: 'الحزمة المتوازنة الموصى بها: فائض أولي 5.00%، احتياجات تمويلية 31.99%، وحيز مالي تراكمي 5.59 تريليون جنيه متخطياً مستهدف 4.8 تريليون.',
-      inspectorMeta: '4Y SPACE 5.59T VS 4.8T TARGET'
+      inspectorText: 'الحزمة المتوازنة الموصى بها: فائض أولي 5.00%، احتياجات تمويلية 31.99%، دين 69.26% في 2029/2030، وحيز مالي تراكمي 7.26 تريليون جنيه متخطياً مستهدف 4.8 تريليون.',
+      inspectorMeta: 'FY29/30 69.26% // 4Y SPACE 7.26T'
     },
     {
       num: 'EQ 06',
@@ -803,19 +803,20 @@
     const isExactPostImf = Math.abs(brent - 18) < 0.1 && Math.abs(rateBps - 25) < 1 && Math.abs(fxPct - 10) < 0.1 && Math.abs(renewGw - 5) < 0.1;
     const isExactSevere = Math.abs(brent - 30) < 0.1 && Math.abs(rateBps - 200) < 1 && Math.abs(fxPct - 10) < 0.1 && Math.abs(renewGw) < 0.1;
 
-    const baseShock = [78.15, 74.83, 71.78, 68.45, 64.71];
-    const postImfShock = [81.31, 80.53, 80.57, 80.72, 80.78];
-    const severeShock = [82.24, 82.33, 83.33, 84.40, 85.27];
+    const officialBaseline = [78.15, 74.98, 72.19, 69.32, 66.35];
+    const baseShock = officialBaseline;
+    const postImfShock = [81.31, 79.82, 78.31, 76.32, 73.96];
+    const severeShock = [82.24, 81.57, 80.88, 79.63, 77.85];
 
     const postImfCf = {
-      fiscal:   [80.72, 79.27, 78.66, 78.16, 77.60],
-      balanced: [81.18, 80.27, 80.19, 80.21, 80.16],
-      social:   [81.18, 80.16, 79.96, 79.86, 79.69]
+      fiscal:   [80.72, 76.51, 71.98, 66.65, 60.61],
+      balanced: [81.18, 77.69, 73.86, 69.26, 63.92],
+      social:   [81.18, 77.98, 74.65, 70.67, 66.07]
     };
     const severeCf = {
-      fiscal:   [81.11, 80.03, 79.90, 79.88, 79.68],
-      balanced: [81.57, 80.91, 81.19, 81.55, 81.74],
-      social:   [81.57, 80.91, 81.19, 81.55, 81.74]
+      fiscal:   [81.11, 77.28, 73.22, 68.36, 62.70],
+      balanced: [81.57, 78.33, 74.85, 70.59, 65.54],
+      social:   [81.57, 78.74, 75.90, 72.41, 68.25]
     };
 
     const sevRaw = Math.max(0, Math.min(1.5, (brent / 18) * 0.42 + (rateBps / 100) * 0.25 + (fxPct / 10) * 0.38 - (renewGw / 10) * 0.08));
@@ -828,9 +829,9 @@
       shockCurve = baseShock;
       cfCurves = { fiscal: baseShock, balanced: baseShock, social: baseShock };
       bundles = {
-        fiscal:   { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '9.26 ت', inf: '+0.00 نقطة' },
-        balanced: { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '9.26 ت', inf: '+0.00 نقطة' },
-        social:   { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '9.26 ت', inf: '+0.00 نقطة' }
+        fiscal:   { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '8.35 ت', inf: '+0.00 نقطة' },
+        balanced: { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '8.35 ت', inf: '+0.00 نقطة' },
+        social:   { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '8.35 ت', inf: '+0.00 نقطة' }
       };
     } else if (isExactPostImf) {
       debt = 81.31; dar95 = 93.55; fiscalSpace = 1147.5; gfn = 32.12;
@@ -838,9 +839,9 @@
       shockCurve = postImfShock;
       cfCurves = postImfCf;
       bundles = {
-        fiscal:   { fuel: '11.1%', takaful: '0.12%', capex: '0.0%', tax: '0.35%', maturity: '1.5%', pb: '5.45%', gfn: '30.62%', space4y: '6.09 ت', inf: '+1.22 نقطة' },
-        balanced: { fuel: '5.6%',  takaful: '0.08%', capex: '0.0%', tax: '0.03%', maturity: '0.0%', pb: '5.00%', gfn: '31.99%', space4y: '5.59 ت', inf: '+0.61 نقطة' },
-        social:   { fuel: '0.0%',  takaful: '0.22%', capex: '0.0%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '31.99%', space4y: '5.94 ت', inf: '+0.00 نقطة' }
+        fiscal:   { fuel: '11.1%', takaful: '0.12%', capex: '0.0%', tax: '0.35%', maturity: '1.5%', pb: '5.45%', gfn: '30.62%', space4y: '7.84 ت', inf: '+1.22 نقطة' },
+        balanced: { fuel: '5.6%',  takaful: '0.08%', capex: '0.0%', tax: '0.03%', maturity: '0.0%', pb: '5.00%', gfn: '31.99%', space4y: '7.26 ت', inf: '+0.61 نقطة' },
+        social:   { fuel: '0.0%',  takaful: '0.22%', capex: '0.0%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '31.99%', space4y: '7.35 ت', inf: '+0.00 نقطة' }
       };
     } else if (isExactSevere) {
       debt = 82.24; dar95 = 97.70; fiscalSpace = 944.0; gfn = 32.99;
@@ -848,9 +849,9 @@
       shockCurve = severeShock;
       cfCurves = severeCf;
       bundles = {
-        fiscal:   { fuel: '37.0%', takaful: '0.41%', capex: '0.0%',  tax: '0.35%', maturity: '0.6%', pb: '5.45%', gfn: '31.49%', space4y: '5.42 ت', inf: '+4.07 نقطة' },
-        balanced: { fuel: '14.0%', takaful: '0.20%', capex: '0.08%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '32.32%', space4y: '5.05 ت', inf: '+1.54 نقطة' },
-        social:   { fuel: '0.0%',  takaful: '0.22%', capex: '0.62%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '32.32%', space4y: '5.28 ت', inf: '+0.00 نقطة' }
+        fiscal:   { fuel: '37.0%', takaful: '0.41%', capex: '0.0%',  tax: '0.35%', maturity: '0.6%', pb: '5.45%', gfn: '31.49%', space4y: '7.10 ت', inf: '+4.07 نقطة' },
+        balanced: { fuel: '14.0%', takaful: '0.20%', capex: '0.08%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '32.32%', space4y: '6.86 ت', inf: '+1.54 نقطة' },
+        social:   { fuel: '0.0%',  takaful: '0.22%', capex: '0.62%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '32.32%', space4y: '6.60 ت', inf: '+0.00 نقطة' }
       };
     } else {
       const t = Math.min(1, sevRaw);
@@ -872,11 +873,11 @@
       };
       const fFuel = (11.1 * t + 25.9 * t2).toFixed(1) + '%';
       const bFuel = (5.6 * t + 8.4 * t2).toFixed(1) + '%';
-      const fsBal = Math.max(4.82, 9.26 - 3.67 * t - 0.54 * t2 + renewGw * 0.03).toFixed(2);
+      const fsBal = Math.max(5.50, 8.35 - 1.09 * t - 0.40 * t2 + renewGw * 0.03).toFixed(2);
       bundles = {
-        fiscal:   { fuel: fFuel, takaful: (0.12 * t + 0.29 * t2).toFixed(2) + '%', capex: '0.0%', tax: (0.35 * Math.min(1, t * 1.2)).toFixed(2) + '%', maturity: (1.5 * t).toFixed(1) + '%', pb: (5.00 + 0.45 * Math.min(1, t + 0.2)).toFixed(2) + '%', gfn: (30.56 + 0.93 * t2).toFixed(2) + '%', space4y: (+fsBal + 0.45).toFixed(2) + ' ت', inf: '+' + (1.22 * t + 2.85 * t2).toFixed(2) + ' نقطة' },
+        fiscal:   { fuel: fFuel, takaful: (0.12 * t + 0.29 * t2).toFixed(2) + '%', capex: '0.0%', tax: (0.35 * Math.min(1, t * 1.2)).toFixed(2) + '%', maturity: (1.5 * t).toFixed(1) + '%', pb: (5.00 + 0.45 * Math.min(1, t + 0.2)).toFixed(2) + '%', gfn: (30.56 + 0.93 * t2).toFixed(2) + '%', space4y: (+fsBal + 0.58 * t - 0.34 * t2).toFixed(2) + ' ت', inf: '+' + (1.22 * t + 2.85 * t2).toFixed(2) + ' نقطة' },
         balanced: { fuel: bFuel, takaful: (0.08 * t + 0.12 * t2).toFixed(2) + '%', capex: (0.08 * t2).toFixed(2) + '%', tax: (0.03 + 0.32 * t2).toFixed(2) + '%', maturity: '0.0%', pb: '5.00%', gfn: (30.56 + 1.43 * t + 0.33 * t2).toFixed(2) + '%', space4y: fsBal + ' ت', inf: '+' + (0.61 * t + 0.93 * t2).toFixed(2) + ' نقطة' },
-        social:   { fuel: '0.0%', takaful: (0.22 * Math.min(1, t + 0.15)).toFixed(2) + '%', capex: (0.62 * t2).toFixed(2) + '%', tax: (0.35 * Math.min(1, t * 1.2)).toFixed(2) + '%', maturity: '0.0%', pb: '5.00%', gfn: (30.56 + 1.43 * t + 0.33 * t2).toFixed(2) + '%', space4y: (+fsBal + 0.28).toFixed(2) + ' ت', inf: '+0.00 نقطة' }
+        social:   { fuel: '0.0%', takaful: (0.22 * Math.min(1, t + 0.15)).toFixed(2) + '%', capex: (0.62 * t2).toFixed(2) + '%', tax: (0.35 * Math.min(1, t * 1.2)).toFixed(2) + '%', maturity: '0.0%', pb: '5.00%', gfn: (30.56 + 1.43 * t + 0.33 * t2).toFixed(2) + '%', space4y: (+fsBal + 0.09 * t - 0.35 * t2).toFixed(2) + ' ت', inf: '+0.00 نقطة' }
       };
     }
 
@@ -898,18 +899,21 @@
       inflation: `<bdi dir="ltr" class="ltr-token">${inflation.toFixed(2)}%</bdi>`,
       realGrowth: realGrowth.toFixed(2) + '%',
       gasSavingsUsdM: Math.round(renewGw * 200),
+      baselineCurve: officialBaseline,
       shockCurve: shockCurve,
       greenCurve: activeGreenCurve,
       bundles: bundles
     };
   }
 
-  function renderDebtChartSvgContent(shockCurve, greenCurve) {
+  function renderDebtChartSvgContent(shockCurve, greenCurve, baselineCurve) {
+    const base = baselineCurve || [78.15, 74.98, 72.19, 69.32, 66.35];
     const xs = [46, 152, 258, 364, 470];
-    const minY = 62.0;
-    const maxY = 88.0;
+    const minY = 58.0;
+    const maxY = 85.0;
     const mapY = (val) => +(98 - ((Math.max(minY, Math.min(maxY, val)) - minY) / (maxY - minY)) * 84).toFixed(1);
     const yCeil = mapY(69.5);
+    const basePts = base.map((v, i) => `${xs[i]},${mapY(v)}`).join(' ');
     const shockPts = shockCurve.map((v, i) => `${xs[i]},${mapY(v)}`).join(' ');
     const greenPts = greenCurve.map((v, i) => `${xs[i]},${mapY(v)}`).join(' ');
     const labels = ['26/27', '27/28', '28/29', '29/30', '30/31'];
@@ -917,13 +921,15 @@
     return `
       <line x1="34" y1="${yCeil}" x2="492" y2="${yCeil}" stroke="#C8A24E" stroke-width="1.3" stroke-dasharray="5 4" />
       <text x="38" y="${(yCeil - 4).toFixed(1)}" fill="#D8B563" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">69.5% 2030 CEILING</text>
+      <polyline points="${basePts}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" />
       <polyline points="${shockPts}" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
       <polyline points="${greenPts}" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
       ${shockCurve.map((v, i) => `<circle cx="${xs[i]}" cy="${mapY(v)}" r="3" fill="#EF4444" />`).join('')}
       ${greenCurve.map((v, i) => `<circle cx="${xs[i]}" cy="${mapY(v)}" r="3.4" fill="#10B981" stroke="#07111F" stroke-width="1" />`).join('')}
       ${labels.map((lbl, i) => `<text x="${xs[i]}" y="114" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">${lbl}</text>`).join('')}
-      <text x="488" y="${Math.max(12, mapY(shockCurve[4]) - 5).toFixed(1)}" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${shockCurve[4].toFixed(1)}%</text>
-      <text x="488" y="${Math.min(104, mapY(greenCurve[4]) + 12).toFixed(1)}" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${greenCurve[4].toFixed(1)}%</text>
+      <text x="364" y="${Math.min(102, mapY(greenCurve[3]) + 11).toFixed(1)}" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">${greenCurve[3].toFixed(2)}%</text>
+      <text x="488" y="${Math.max(12, mapY(shockCurve[4]) - 5).toFixed(1)}" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${shockCurve[4].toFixed(2)}%</text>
+      <text x="488" y="${Math.min(104, mapY(greenCurve[4]) + 11).toFixed(1)}" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${greenCurve[4].toFixed(2)}%</text>
     `;
   }
 
@@ -1004,13 +1010,14 @@
               <div class="sim-chart-head">
                 <span>مسار دين أجهزة الموازنة (<bdi dir="ltr" class="mono-tabular">5</bdi> سنوات حتى <bdi dir="ltr" class="ltr-token">30/31</bdi>)</span>
                 <div class="sim-chart-legend">
+                  <span><i class="sim-legend-dot" style="background:#94A3B8;"></i>الأساس</span>
                   <span><i class="sim-legend-dot" style="background:#EF4444;"></i>صدمة</span>
                   <span><i class="sim-legend-dot" style="background:#10B981;"></i>الحزمة</span>
                   <span><i class="sim-legend-dot" style="background:#C8A24E;"></i>سقف 69.5%</span>
                 </div>
               </div>
               <svg class="sim-chart-svg" id="sim-debt-svg" direction="ltr" viewBox="0 0 510 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="منحنى الدين لخمس سنوات مقابل سقف 2030 البالغ 69.5%">
-                ${renderDebtChartSvgContent(initial.shockCurve, initial.greenCurve)}
+                ${renderDebtChartSvgContent(initial.shockCurve, initial.greenCurve, initial.baselineCurve)}
               </svg>
             </div>
 
@@ -1179,7 +1186,7 @@
       if (gwValEl) gwValEl.textContent = `+${gw.toFixed(0)} GW ($${state.gasSavingsUsdM.toLocaleString('en-US')}M/yr)`;
 
       if (svgEl) {
-        svgEl.innerHTML = renderDebtChartSvgContent(state.shockCurve, state.greenCurve);
+        svgEl.innerHTML = renderDebtChartSvgContent(state.shockCurve, state.greenCurve, state.baselineCurve);
       }
 
       ['debt', 'dar95', 'fiscalSpace', 'gfn', 'surplusDeficit', 'inflation', 'realGrowth'].forEach((k) => {
@@ -2062,7 +2069,7 @@
       title: 'المحاكاة الفورية: ثني منحنى الدين نحو سقف 69.5%',
       render: buildSlide07Html,
       onMount: mountSlide07Simulator,
-      notes: 'هنا لحظة التشغيل الحي قدام اللجنة: في وضع ما بعد الصندوق 14 ديسمبر بنشوف دين السنة الأولى 81.31% وسقف المخاطر 93.55% وحيز السنة الأولى 1,147.5 مليار جنيه، وبنقدر نحرك منزلق الطاقة المتجددة عشان نشوف وفر الغاز 200 مليون دولار لكل جيجاوات. والأهم إن الرسم اللي تحت بيوضح بالخط الأحمر مسار الصدمة وبالخط الأخضر أثر حزمة HiGHS المختارة مقابل خط سقف 69.5%، وبنضغط على أي حزمة من التلاتة لنقارن الحيز التراكمي لأربع سنوات اللي بيوصل 5.59 تريليون في الحزمة المتوازنة الموصى بها متخطياً مستهدف 4.8 تريليون.'
+      notes: 'هنا لحظة التشغيل الحي قدام اللجنة: في وضع ما بعد الصندوق 14 ديسمبر بنشوف دين السنة الأولى 81.31% وسقف المخاطر 93.55% وحيز السنة الأولى 1,147.5 مليار جنيه، وبنقدر نحرك منزلق الطاقة المتجددة عشان نشوف وفر الغاز 200 مليون دولار لكل جيجاوات. والأهم إن الرسم اللي تحت بيوضح بالخط الفضي مسار الموازنة (69.32% في 2029/2030)، وبالخط الأحمر مسار الصدمة دون استجابة (76.32%)، وبالخط الأخضر أثر حزمة HiGHS الموصى بها اللي بترجع الدين إلى 69.26% دون سقف 69.5%، مع حيز مالي تراكمي لأربع سنوات بيوصل 7.26 تريليون متخطياً مستهدف 4.8 تريليون.'
     },
     {
       id: 'slide-08',

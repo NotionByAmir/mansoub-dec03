@@ -47,6 +47,10 @@ FORBIDDEN_LITERALS = [
     "Bousla OS V3.3",
     "BOUSLA OS V3.3",
     "MOF SAMPLES",
+    "80.21",
+    "80.2%",
+    "80.78",
+    "5.59 ت",
 ]
 
 
@@ -420,10 +424,14 @@ def main() -> int:
             live_page.goto(f"{base_url}/index.html#slide-07", wait_until="networkidle")
             live_page.wait_for_timeout(450)
             post_imf_debt = live_page.locator('#slide-07 [data-kpi="debt"]').inner_text().strip()
+            post_imf_svg = (live_page.locator('#slide-07 #sim-debt-svg').text_content() or "").strip()
+            post_imf_bal_fs = live_page.locator('#slide-07 [data-bundle="balanced"] [data-field="space4y"]').inner_text().strip()
             live_page.locator('#slide-07 [data-preset="baseline"]').click()
             baseline_debt = live_page.locator('#slide-07 [data-kpi="debt"]').inner_text().strip()
+            baseline_svg = (live_page.locator('#slide-07 #sim-debt-svg').text_content() or "").strip()
             live_page.locator('#slide-07 [data-preset="severe"]').click()
             severe_debt = live_page.locator('#slide-07 [data-preset="severe"]').count() and live_page.locator('#slide-07 [data-kpi="debt"]').inner_text().strip()
+            severe_svg = (live_page.locator('#slide-07 #sim-debt-svg').text_content() or "").strip()
             live_page.locator('#slide-07 [data-preset="post_imf"]').click()
             live_page.locator('#slide-07 #sim-gw').fill("10")
             live_page.locator('#slide-07 #sim-gw').dispatch_event("input")
@@ -431,9 +439,20 @@ def main() -> int:
             live_page.locator('#slide-07 [data-bundle="fiscal"]').click()
             fiscal_selected = live_page.locator('#slide-07 [data-bundle="fiscal"].is-selected').count() == 1
 
-            if post_imf_debt != "81.31%" or baseline_debt != "78.15%" or severe_debt != "82.24%" or "2,000M/yr" not in gw_val_txt or not fiscal_selected:
+            if (
+                post_imf_debt != "81.31%"
+                or "69.26%" not in post_imf_svg
+                or "7.26" not in post_imf_bal_fs
+                or baseline_debt != "78.15%"
+                or "69.32%" not in baseline_svg
+                or severe_debt != "82.24%"
+                or "70.59%" not in severe_svg
+                or "2,000M/yr" not in gw_val_txt
+                or not fiscal_selected
+            ):
                 raise RuntimeError(
-                    f"Slide 07 simulator check failed: post_imf={post_imf_debt}, base={baseline_debt}, severe={severe_debt}, gw={gw_val_txt}"
+                    f"Slide 07 simulator check failed: post_imf={post_imf_debt} svg={post_imf_svg} fs={post_imf_bal_fs}, "
+                    f"base={baseline_debt} base_svg={baseline_svg}, severe={severe_debt} sev_svg={severe_svg}, gw={gw_val_txt}"
                 )
 
             # Slide 08 Proof Switcher & Lightbox
