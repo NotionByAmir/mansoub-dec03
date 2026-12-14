@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bousla OS v3.3 | Parametric Vector SVG + CSS-3D Sovereign Compass
+   Mansoub (DEC-03) | Parametric Vector SVG + CSS-3D Sovereign Compass
    Infinite-DPI Pure Vector (Zero WebGL, Zero Canvas, Zero Raster Blur Filters)
    ========================================================================== */
 
@@ -153,7 +153,7 @@
         </div>
 
         <div class="compass-tilt">
-          <svg class="compass-svg" viewBox="0 0 760 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="البوصلة السيادية لمنظومة بوصلة القرار">
+          <svg class="compass-svg" viewBox="0 0 760 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="البوصلة السيادية لمنظومة منسوب مسار بوصلة القرار">
             <defs>
               <radialGradient id="sovereign-halo" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#0B7285" stop-opacity="0.22" />
@@ -217,8 +217,8 @@
         </div>
 
         <div class="compass-telemetry-bottom" aria-hidden="true">
-          <span>NODES: 14 INSTITUTIONS</span>
-          <span class="compass-telemetry-accent">6 DETERMINISTIC EQUATIONS</span>
+          <span>14 INSTITUTIONS // 54 OFFICIAL DOCS</span>
+          <span class="compass-telemetry-accent">6 EQUATIONS // &lt;15 MS</span>
         </div>
       </div>
     `;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bousla OS v3.3 Executive Pitch Deck | Core Engine
+   Mansoub (DEC-03) Executive Pitch Deck | Core Engine
    Viewport Scaling, RTL Keyboard Navigation, Notes Drawer, Overview, Export
    ========================================================================== */
 
@@ -19,7 +19,7 @@
   }
 
   function initDeck() {
-    const data = global.BOUSLA_DECK_DATA;
+    const data = global.MANSOUB_DECK_DATA || global.BOUSLA_DECK_DATA;
     if (!data || !Array.isArray(data.SLIDES)) return;
 
     const slides = data.SLIDES;
