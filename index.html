@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة بوصلة القرار (Bousla OS v3.3) | العرض التنفيذي الوزاري</title>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./css/deck.css" />
+</head>
+<body>
+  <main id="stage-viewport" aria-label="منصة العرض التنفيذي لمنظومة بوصلة القرار">
+    <div id="deck-stage"></div>
+  </main>
+
+  <div id="deck-chrome">
+    <div id="progress-track" aria-hidden="true">
+      <div id="progress-fill"></div>
+    </div>
+
+    <nav id="hud-bar" aria-label="أدوات التحكم بالعرض">
+      <button type="button" class="hud-btn" id="btn-prev" title="الشريحة السابقة (ArrowRight)" aria-label="الشريحة السابقة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <span class="hud-counter" id="hud-counter">01 / 01</span>
+
+      <button type="button" class="hud-btn" id="btn-next" title="الشريحة التالية (ArrowLeft)" aria-label="الشريحة التالية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <span class="hud-sep" aria-hidden="true"></span>
+
+      <button type="button" class="hud-btn" id="btn-overview" title="شبكة الشرائح (G)" aria-label="شبكة الشرائح">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1" />
+        </svg>
+        <span><span class="ltr-token">G</span></span>
+      </button>
+
+      <button type="button" class="hud-btn" id="btn-notes" title="ملاحظات المتحدث (N)" aria-label="ملاحظات المتحدث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" />
+          <line x1="8" y1="9" x2="16" y2="9" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+        <span><span class="ltr-token">N</span></span>
+      </button>
+
+      <button type="button" class="hud-btn" id="btn-fullscreen" title="ملء الشاشة (F)" aria-label="ملء الشاشة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+        <span><span class="ltr-token">F</span></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Slide-Out Egyptian Executive Presenter Notes Drawer -->
+  <aside id="notes-drawer" aria-hidden="true" aria-label="ملاحظات المتحدث التنفيذية">
+    <div class="notes-header">
+      <div class="notes-title">
+        <span>ملاحظات العرض التنفيذي</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="notes-slide-tag" id="notes-slide-tag">SLIDE 01 / 01</span>
+        <button type="button" class="hud-btn" id="btn-close-notes" aria-label="إغلاق الملاحظات">إغلاق</button>
+      </div>
+    </div>
+    <div class="notes-body" id="notes-body"></div>
+    <div class="notes-hint">
+      <span>السهم الأيسر: التالي | السهم الأيمن: السابق</span>
+      <span class="ltr-token">ESC / N</span>
+    </div>
+  </aside>
+
+  <!-- 14-Slide Overview Grid Modal -->
+  <section id="overview-modal" aria-hidden="true" aria-label="خريطة شرائح العرض التنفيذي">
+    <div class="overview-header">
+      <h2 class="overview-title">خريطة العرض التنفيذي لمنظومة بوصلة القرار (<span class="ltr-token">14</span> شريحة)</h2>
+      <button type="button" class="hud-btn" id="btn-close-overview">إغلاق (<span class="ltr-token">ESC</span>)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </section>
+
+  <!-- Slide 08 Crimson Proof Lightbox Modal -->
+  <section id="proof-lightbox-modal" aria-hidden="true" aria-label="معاينة الإثبات البصري بالصفحة">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title-group">
+          <span class="lightbox-badge">2PX CRIMSON PAGE PROOF</span>
+          <h3 class="lightbox-title" id="lightbox-title">معاينة الإثبات البصري</h3>
+        </div>
+        <button type="button" class="hud-btn" id="btn-close-lightbox">إغلاق (<span class="ltr-token">ESC</span>)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" alt="معاينة الإثبات البصري المكبرة" />
+      </div>
+    </div>
+  </section>
+
+  <script src="./js/compass.js"></script>
+  <script src="./js/slides-data.js"></script>
+  <script src="./js/deck-engine.js"></script>
+</body>
+</html>
