@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const DRIVE_PROOF_PACK_URL = 'https://drive.google.com/';
+  const DRIVE_PROOF_PACK_URL = 'https://drive.google.com/drive/folders/1gDtamy2RC9NROa_cHtqH3uPqdmCBagLv?usp=sharing';
   const LIVE_DECK_URL = 'https://notionbyamir.github.io/mansoub-dec03/';
 
   // Crisp 1.5px monochrome inline SVGs (zero AI cliche icons)
