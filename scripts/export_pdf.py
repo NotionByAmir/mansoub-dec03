@@ -429,6 +429,9 @@ def main() -> int:
             live_page.locator('#slide-07 [data-preset="baseline"]').click()
             baseline_debt = live_page.locator('#slide-07 [data-kpi="debt"]').inner_text().strip()
             baseline_svg = (live_page.locator('#slide-07 #sim-debt-svg').text_content() or "").strip()
+            live_page.locator('#slide-07 [data-preset="oil_rate"]').click()
+            oil_rate_debt = live_page.locator('#slide-07 [data-kpi="debt"]').inner_text().strip()
+            oil_rate_svg = (live_page.locator('#slide-07 #sim-debt-svg').text_content() or "").strip()
             live_page.locator('#slide-07 [data-preset="severe"]').click()
             severe_debt = live_page.locator('#slide-07 [data-preset="severe"]').count() and live_page.locator('#slide-07 [data-kpi="debt"]').inner_text().strip()
             severe_svg = (live_page.locator('#slide-07 #sim-debt-svg').text_content() or "").strip()
@@ -440,19 +443,21 @@ def main() -> int:
             fiscal_selected = live_page.locator('#slide-07 [data-bundle="fiscal"].is-selected').count() == 1
 
             if (
-                post_imf_debt != "81.31%"
-                or "69.26%" not in post_imf_svg
-                or "7.26" not in post_imf_bal_fs
+                post_imf_debt != "81.23%"
+                or "68.30%" not in post_imf_svg
+                or "7.37" not in post_imf_bal_fs
                 or baseline_debt != "78.15%"
-                or "69.32%" not in baseline_svg
-                or severe_debt != "82.24%"
-                or "70.59%" not in severe_svg
+                or "69.39%" not in baseline_svg
+                or oil_rate_debt != "80.59%"
+                or "68.25%" not in oil_rate_svg
+                or severe_debt != "84.37%"
+                or "73.55%" not in severe_svg
                 or "2,000M/yr" not in gw_val_txt
                 or not fiscal_selected
             ):
                 raise RuntimeError(
                     f"Slide 07 simulator check failed: post_imf={post_imf_debt} svg={post_imf_svg} fs={post_imf_bal_fs}, "
-                    f"base={baseline_debt} base_svg={baseline_svg}, severe={severe_debt} sev_svg={severe_svg}, gw={gw_val_txt}"
+                    f"base={baseline_debt} base_svg={baseline_svg}, oil_rate={oil_rate_debt}, severe={severe_debt} sev_svg={severe_svg}, gw={gw_val_txt}"
                 )
 
             # Slide 08 Proof Switcher & Lightbox

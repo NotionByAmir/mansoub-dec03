@@ -189,7 +189,7 @@
                   ${ICONS.equationsKernel}
                 </div>
                 <div class="proof-pill-body">
-                  <div class="proof-pill-value"><bdi dir="ltr" class="mono-tabular">6</bdi> معادلات حتمية | <bdi dir="ltr" class="ltr-token">&lt; 15 ms (8.6 ms)</bdi></div>
+                  <div class="proof-pill-value"><bdi dir="ltr" class="mono-tabular">6</bdi> معادلات حتمية | <bdi dir="ltr" class="ltr-token">&lt; 15 ms (5.6 ms)</bdi></div>
                   <div class="proof-pill-meta">ZERO-LLM-MATH // HIGHS OPTIMIZATION</div>
                 </div>
               </div>
@@ -267,7 +267,7 @@
               </p>
               <div class="gap-card-impact">
                 <span class="gap-impact-label">CHAPTER 3 // ROLLOVER WALL</span>
-                <span class="gap-impact-text">الفوائد تستهلك <bdi dir="ltr" class="mono-tabular">70.87%</bdi> من الإيرادات في سيناريو الصدمة المركب.</span>
+                <span class="gap-impact-text">الفوائد تستهلك <bdi dir="ltr" class="mono-tabular">70.01%</bdi> من الإيرادات في سيناريو الصدمة المركب.</span>
               </div>
               <div class="gap-card-source">
                 <span>استراتيجية الدين والبنك المركزي</span>
@@ -356,7 +356,7 @@
               <div class="pillar-card-top">
                 <div class="pillar-title-group">
                   <div class="pillar-icon">${ICONS.equationsKernel}</div>
-                  <h3 class="pillar-title">حسابات حتمية <bdi dir="ltr" class="ltr-token">Zero-LLM-Math</bdi> في <bdi dir="ltr" class="ltr-token">&lt; 15 ms (8.6 ms)</bdi></h3>
+                  <h3 class="pillar-title">حسابات حتمية <bdi dir="ltr" class="ltr-token">Zero-LLM-Math</bdi> في <bdi dir="ltr" class="ltr-token">&lt; 15 ms (5.6 ms)</bdi></h3>
                 </div>
                 <span class="pillar-index">01</span>
               </div>
@@ -463,7 +463,7 @@
               <circle cx="780" cy="64" r="12" fill="#0B7285" />
               <text x="780" y="68" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" text-anchor="middle">03</text>
               <text x="622" y="69" fill="#0A1B33" font-family="Alexandria, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle">المحرك الكمي وبحوث العمليات</text>
-              <text x="636" y="102" fill="#0B7285" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" text-anchor="middle">SCIPY + HIGHS // &lt;15 MS (8.6 MS)</text>
+              <text x="636" y="102" fill="#0B7285" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" text-anchor="middle">SCIPY + HIGHS // &lt;15 MS (5.6 MS)</text>
 
               <rect x="48" y="38" width="344" height="88" rx="8" fill="#0A1B33" stroke="#C8A24E" stroke-width="1.2" />
               <circle cx="364" cy="64" r="12" fill="#C8A24E" />
@@ -515,7 +515,7 @@
                 تشغيل نماذج الموازنة والمخاطر وبحوث العمليات <bdi dir="ltr" class="ltr-token">HiGHS</bdi> حتمياً في أقل من <bdi dir="ltr" class="mono-tabular">15</bdi> مللي ثانية.
               </p>
               <div class="pipeline-specs">
-                <div class="pipeline-spec-row"><span>زمن الحل المرجعي</span><span class="pipeline-spec-val">8.6 MS</span></div>
+                <div class="pipeline-spec-row"><span>زمن الحل المرجعي</span><span class="pipeline-spec-val">5.6 MS</span></div>
                 <div class="pipeline-spec-row"><span>حزم السياسات</span><span class="pipeline-spec-val">3 HIGHS MILP</span></div>
               </div>
               <div class="pipeline-card-tag">PURE DETERMINISTIC SOLVER KERNEL</div>
@@ -555,56 +555,56 @@
     {
       num: 'EQ 01',
       source: 'MOF FY 26/27',
-      title: 'معادلة <bdi dir="ltr" class="mono-tabular">1</bdi>: قانون تطور الدين',
-      desc: 'ربط دين أجهزة الموازنة بإعادة تقييم الصرف (<bdi dir="ltr" class="mono-tabular">26%</bdi> دين خارجي، صدمة <bdi dir="ltr" class="mono-tabular">81.31%</bdi> في السنة الأولى).',
-      formula: 'd<sub>t</sub> = ((1 + i) / (1 + g)) &times; d<sub>t&minus;1</sub> &minus; pb<sub>t</sub> + SFA<sub>fx</sub>',
-      inspectorText: 'معايرة 14 ديسمبر: الدين من 81.31% بالسنة الأولى، والفائض المثبت للدين 4.92% بمعدل نمو اسمي يفوق تكلفة الدين في مسار الأساس.',
-      inspectorMeta: 'FY26/27 DEBT 81.31% // PB* 4.92%'
+      title: 'معادلة <bdi dir="ltr" class="mono-tabular">1</bdi>: قانون تطور الدين ومعادلة بلانشارد',
+      desc: 'تتبع الدين المحلي والخارجي بأوزان بداية الفترة (<bdi dir="ltr" class="mono-tabular">26%</bdi> خارجي بداية، <bdi dir="ltr" class="mono-tabular">81.23%</bdi> بالسنة الأولى).',
+      formula: 'd<sub>t</sub> = ((1 + i<sub>d</sub>)/(1 + g))(1&minus;&alpha;)d<sub>t&minus;1</sub> + ((1 + i<sub>f</sub>)(1+&epsilon;)/(1 + g))&alpha;d<sub>t&minus;1</sub> &minus; pb<sub>t</sub> + SFA',
+      inspectorText: 'معايرة 14 ديسمبر: في الأساس i-g = -0.22 pp (دين 69.39% في 2030)، أما في الصدمة i-g = +3.79 pp والفائض المثبت PB* = 4.81% عند دين 81.23%.',
+      inspectorMeta: 'FY26/27 DEBT 81.23% // PB* 4.81% // i-g +3.79 pp'
     },
     {
       num: 'EQ 02',
       source: 'MTDS 2026-2029',
-      title: 'معادلة <bdi dir="ltr" class="mono-tabular">2</bdi>: جدار الاستحقاق <bdi dir="ltr" class="ltr-inline">(MTDS)</bdi>',
-      desc: 'تمرير صدمة العائد على <bdi dir="ltr" class="mono-tabular">43%</bdi> من الدين المحلي المستحق خلال سنة (<bdi dir="ltr" class="mono-tabular">74%</bdi> محلي / <bdi dir="ltr" class="mono-tabular">26%</bdi> خارجي).',
-      formula: 'i<sub>d,t</sub> = (1 &minus; &mu;) &times; i<sub>d,t&minus;1</sub> + &mu; &times; (i<sub>CBE</sub> + spread)',
-      inspectorText: 'فجوة الاستحقاق: إعادة تسعير 43% سنوياً ترفع نسبة الفوائد للإيرادات إلى 70.87% عند تسعير العائد الأساسي عند 20.50%.',
-      inspectorMeta: 'ROLLOVER 43% // INT/REV 70.87%'
+      title: 'معادلة <bdi dir="ltr" class="mono-tabular">2</bdi>: جدار الاستحقاق وعلاوة المخاطر <bdi dir="ltr" class="ltr-inline">(MTDS)</bdi>',
+      desc: 'تمرير صدمة العائد وعلاوة الدين (<bdi dir="ltr" class="mono-tabular">0.06</bdi>) والاحتياجات (<bdi dir="ltr" class="mono-tabular">0.08</bdi>) على <bdi dir="ltr" class="mono-tabular">43%</bdi> مستحقاً سنوياً.',
+      formula: 'i<sub>d,t</sub> = i<sub>base,t</sub> + (1 &minus; &mu;)&Delta;i<sub>d,t&minus;1</sub> + &mu;(&Delta;i<sub>CBE</sub> + &kappa;<sub>d</sub>d<sub>ex</sub> + &kappa;<sub>gfn</sub>GFN<sub>ex</sub>)',
+      inspectorText: 'فجوة الاستحقاق: إعادة تسعير 43% سنوياً بسلاسة حول الأساس ترفع نسبة الفوائد للإيرادات الديناميكية إلى 70.01% عند سعر أساسي 20.50%.',
+      inspectorMeta: 'ROLLOVER 43% // INT/REV 70.01%'
     },
     {
       num: 'EQ 03',
-      source: 'QMFF ENGINE',
-      title: 'معادلة <bdi dir="ltr" class="mono-tabular">3</bdi>: دالة التضخم والنمو <bdi dir="ltr" class="ltr-inline">(QMFF)</bdi>',
-      desc: 'تمرير الوقود (<bdi dir="ltr" class="mono-tabular">0.11</bdi>) والصرف (<bdi dir="ltr" class="mono-tabular">0.23</bdi>) للتضخم (<bdi dir="ltr" class="mono-tabular">15.17%</bdi>) والنمو (<bdi dir="ltr" class="mono-tabular">4.57%</bdi>) في سيناريو الصدمة.',
-      formula: '&pi;<sub>t</sub> = 0.62 &times; &pi;<sub>t&minus;1</sub> + 0.38 &times; &pi;<sup>*</sup> + 0.23 &times; e<sub>t</sub> + &phi; &times; W<sub>t</sub>',
-      inspectorText: 'تمرير الأسعار: يدمج القراءة الفعلية للتضخم (14.3% نوفمبر) مع قفزة الوقود بالجريدة الرسمية 275 مكرر ب وحساسية الصرف عند 54.00.',
-      inspectorMeta: 'NOV CPI 14.3% -> SHOCK 15.17%'
+      source: 'QMFF + COLLAR',
+      title: 'معادلة <bdi dir="ltr" class="mono-tabular">3</bdi>: دالة التضخم ونطاق النفط <bdi dir="ltr" class="ltr-inline">(QMFF)</bdi>',
+      desc: 'تمرير الصرف (<bdi dir="ltr" class="mono-tabular">0.23</bdi>) والوقود (<bdi dir="ltr" class="mono-tabular">0.11</bdi>) للتضخم (<bdi dir="ltr" class="mono-tabular">17.03%</bdi>) والنمو (<bdi dir="ltr" class="mono-tabular">4.38%</bdi>) مع نطاق تحوط <bdi dir="ltr" class="ltr-inline">$76.5-$96.5</bdi>.',
+      formula: '&Delta;&pi;<sub>t</sub> = 0.62&Delta;&pi;<sub>t&minus;1</sub> + 0.23e<sub>t</sub> + 0.11&tau;<sub>t</sub> + 0.045W<sub>t</sub>',
+      inspectorText: 'تمرير الأسعار: يدمج القراءة الفعلية (14.3% نوفمبر) وتحوط 50% بنطاق 76.5-96.5 دولار/برميل (ص 86) ليعطي تضخم 17.03% ونمو 4.38% بالسنة الأولى.',
+      inspectorMeta: 'NOV CPI 14.3% -> SHOCK 17.03%'
     },
     {
       num: 'EQ 04',
       source: 'IMF WP 2025/086',
       title: 'معادلة <bdi dir="ltr" class="mono-tabular">4</bdi>: سقف المخاطر <bdi dir="ltr" class="ltr-inline">(DaR95 + CQR)</bdi>',
-      desc: 'توزيع <bdi dir="ltr" class="ltr-token">Skewed-t</bdi> عند ذيل <bdi dir="ltr" class="mono-tabular">95%</bdi> (<bdi dir="ltr" class="mono-tabular">93.55%</bdi>) مع نطاق تنبؤ تكيفي <bdi dir="ltr" class="ltr-token">ACI-CQR 90%</bdi> بين <bdi dir="ltr" class="ltr-token">[73.29%, 95.88%]</bdi>.',
-      formula: 'DaR<sub>95</sub> = Q<sub>0.95</sub>(Skewed-t | FCI, Oil, FX) // [73.29%, 95.88%]',
-      inspectorText: 'مخاطر الذيل المتشدد: تغطي 85.0% من الأرباع التاريخية وتضع سقف المخاطر في السنة الأولى عند 93.55% مقابل خط الأساس 86.55%.',
-      inspectorMeta: 'DAR95 93.55% // ACI-CQR 90%'
+      desc: 'توزيع <bdi dir="ltr" class="ltr-token">Skewed-t</bdi> ممركز عند <bdi dir="ltr" class="ltr-token">Q50=d_t</bdi> عند ذيل <bdi dir="ltr" class="mono-tabular">95%</bdi> (<bdi dir="ltr" class="mono-tabular">93.47%</bdi>) مع نطاق <bdi dir="ltr" class="ltr-token">[73.21%, 95.80%]</bdi>.',
+      formula: 'DaR<sub>95</sub> = Q<sub>0.95</sub>(Skewed-t | FCI, Oil, FX) // [73.21%, 95.80%]',
+      inspectorText: 'مخاطر الذيل والمعايرة المعلنة: تغطية 85.0% (17/20 ربع صدمة مقابل هدف 90%) وتقليص 0.45 ومعامل أدنى 0.65 لتحديد سقف 93.47% بالسنة الأولى.',
+      inspectorMeta: 'DAR95 93.47% // ACI-CQR 85.0% (17/20 Q)'
     },
     {
       num: 'EQ 05',
       source: 'IMF WP 2026/042',
-      title: 'معادلة <bdi dir="ltr" class="mono-tabular">5</bdi>: بحوث العمليات <bdi dir="ltr" class="ltr-inline">(HiGHS)</bdi>',
+      title: 'معادلة <bdi dir="ltr" class="mono-tabular">5</bdi>: بحوث العمليات <bdi dir="ltr" class="ltr-inline">(HiGHS LP)</bdi>',
       desc: 'إنتاج <bdi dir="ltr" class="mono-tabular">3</bdi> حزم مثلى تحت قيد الفائض الأولي <bdi dir="ltr" class="ltr-token">(&ge; 5.0%)</bdi> وسقف <bdi dir="ltr" class="ltr-token">GFN</bdi> <bdi dir="ltr" class="ltr-token">(&le; 34.0%)</bdi> وسقف <bdi dir="ltr" class="mono-tabular">69.5%</bdi>.',
-      formula: 'min (w<sub>1</sub>&times;d<sub>t</sub> + w<sub>2</sub>&times;&pi;<sub>t</sub>) &nbsp;s.t.&nbsp; PB &ge; 5.0%, GFN &le; 34.0%',
-      inspectorText: 'الحزمة المتوازنة الموصى بها: فائض أولي 5.00%، احتياجات تمويلية 31.99%، دين 69.26% في 2029/2030، وحيز مالي تراكمي 7.26 تريليون جنيه متخطياً مستهدف 4.8 تريليون.',
-      inspectorMeta: 'FY29/30 69.26% // 4Y SPACE 7.26T'
+      formula: 'min c<sup>T</sup>x &nbsp;s.t.&nbsp; PB &ge; 5.0%, GFN &le; 34.0%, u<sub>1</sub> &ge; &theta;(3.2u<sub>0</sub>)',
+      inspectorText: 'الحزمة المتوازنة الموصى بها: فائض أولي 5.00%، احتياجات تمويلية 31.75%، دين 68.30% في 2029/2030، وحيز مالي تراكمي 7.37 تريليون جنيه متخطياً 4.8 تريليون.',
+      inspectorMeta: 'FY29/30 68.30% // 4Y SPACE 7.37T'
     },
     {
       num: 'EQ 06',
-      source: 'DAILY MIDAS',
-      title: 'معادلة <bdi dir="ltr" class="mono-tabular">6</bdi>: الإنذار اليومي <bdi dir="ltr" class="ltr-inline">(MIDAS)</bdi>',
-      desc: 'مؤشر ضغط يومي (<bdi dir="ltr" class="mono-tabular">0.781</bdi> مراقبة متوسطة) يلتقط برنت المرجح (<bdi dir="ltr" class="ltr-token">$91.39</bdi>) والقمح والفائدة ووكر الطاقة المتجددة.',
-      formula: 'P<sub>MIDAS</sub> = &Sigma; w<sub>k</sub>(&theta;) &times; Z<sub>t&minus;k</sub> &rarr; 0.781 WATCH',
-      inspectorText: 'حساسية الطاقة: إضافة 5 جيجاوات طاقة متجددة توفر 1.0 مليار دولار سنوياً من واردات الغاز (بواقع 200 مليون دولار لكل جيجاوات).',
-      inspectorMeta: 'EWS 0.781 // $200M/GW SAVED'
+      source: 'DAILY MIDAS 22D',
+      title: 'معادلة <bdi dir="ltr" class="mono-tabular">6</bdi>: الإنذار اليومي <bdi dir="ltr" class="ltr-inline">(MIDAS 22d)</bdi>',
+      desc: 'نبض السيناريو (<bdi dir="ltr" class="mono-tabular">0.781</bdi>، برنت <bdi dir="ltr" class="ltr-token">$91.39</bdi>) مقابل نبض السوق الحي (<bdi dir="ltr" class="mono-tabular">0.833</bdi>) ووكر الطاقة المتجددة.',
+      formula: 'P<sub>MIDAS</sub> = &Sigma;<sub>k=0</sub><sup>21</sup> w<sub>k</sub>(&theta;) &times; Z<sub>t&minus;k</sub> &rarr; 0.781 SCEN / 0.833 DB',
+      inspectorText: 'حساسية الطاقة (22 يوم تداول k=0..21): نبض السيناريو 0.781 مقابل نبض القاعدة الحية 0.833، وإضافة 5 جيجاوات متجددة توفر 1,000 مليون دولار غاز سنوياً.',
+      inspectorMeta: 'SCEN 0.781 // DB 0.833 // $200M/GW'
     }
   ];
 
@@ -792,144 +792,563 @@
   }
 
   /* ========================================================================
-     SLIDE 07 (Dark Obsidian): Live Post-IMF Shock & 69.5% Ceiling Simulator
+     SLIDE 07 (Dark Obsidian): Live 7-Param Post-IMF Shock & 69.5% Simulator
+     Exact 1:1 deterministic JS port of bousla_os/fiscal_core.py
      ======================================================================== */
-  function lerpArr(a, b, t) {
-    return a.map((v, i) => +(v + (b[i] - v) * t).toFixed(2));
+  const SLIDE07_CFG = {
+    gdp_t: 24.506, pb_base: 5.0, d_init: 81.2, alpha_fx_init: 0.26,
+    mu_dom: 0.43, mu_fx: 0.14, i_dom_init: 0.18, i_fx_init: 0.064,
+    i_cbe_init: 0.195, pi_init: 0.139, pi_target: 0.09,
+    brent_base: 75.0, wheat_base: 245.0, egp_usd: 49.0,
+    fuel_mmbbl: 85.0, wheat_mmt: 5.5, rev_gdp: 0.1655,
+    oil_hedge: 0.5, collar_low: 76.5, collar_high: 96.5,
+    ren_save_per_gw_m: 200.0,
+    fuel_cpi_pt: 0.11, fx_cpi_pt: 0.23, wheat_cpi_pt: 0.045,
+    rho_i: 0.45, phi_pi: 1.35, phi_y: 0.25,
+    kappa_d: 0.0006, kappa_gfn: 0.0008, m_low: 0.45, m_high: 1.05,
+    dar_base_sigma: 3.4,
+    g_real_sched: [0.054, 0.058, 0.062, 0.065, 0.066],
+    defl_sched: [0.093, 0.088, 0.075, 0.069, 0.065],
+    sfa_sched: [2.10, 2.05, 1.95, 1.85, 1.75],
+    i_dom_step: [0.0, 0.0040, 0.0042, 0.0042, 0.0042]
+  };
+
+  const SLIDE07_PRESETS = {
+    baseline: { brent: 0,  wheat: 0,  rate: 0,   fx: 0,  tau: 0.00, fci: 0.0, gw: 0 },
+    post_imf: { brent: 18, wheat: -6, rate: 25,  fx: 10, tau: 0.10, fci: 0.7, gw: 5 },
+    oil_rate: { brent: 15, wheat: 12, rate: 100, fx: 5,  tau: 0.15, fci: 1.1, gw: 0 },
+    severe:   { brent: 35, wheat: 28, rate: 200, fx: 15, tau: 0.20, fci: 2.2, gw: 0 }
+  };
+
+  function _cz(v, d = 2) {
+    const f = Math.pow(10, d);
+    const r = Math.round((v + Number.EPSILON * (v >= 0 ? 1 : -1)) * f) / f;
+    return Math.abs(r) < 1e-12 ? 0.0 : r;
   }
 
-  function computeSimulationState(brent, rateBps, fxPct, renewGw, selectedBundleKey) {
-    const isExactBase = Math.abs(brent) < 0.1 && Math.abs(rateBps) < 1 && Math.abs(fxPct) < 0.1 && Math.abs(renewGw) < 0.1;
-    const isExactPostImf = Math.abs(brent - 18) < 0.1 && Math.abs(rateBps - 25) < 1 && Math.abs(fxPct - 10) < 0.1 && Math.abs(renewGw - 5) < 0.1;
-    const isExactSevere = Math.abs(brent - 30) < 0.1 && Math.abs(rateBps - 200) < 1 && Math.abs(fxPct - 10) < 0.1 && Math.abs(renewGw) < 0.1;
+  function _stateMult(z, ml = 0.45, mh = 1.05, gamma = 1.4) {
+    return ml + (mh - ml) / (1.0 + Math.exp(-gamma * z));
+  }
 
-    const officialBaseline = [78.15, 74.98, 72.19, 69.32, 66.35];
-    const baseShock = officialBaseline;
-    const postImfShock = [81.31, 79.82, 78.31, 76.32, 73.96];
-    const severeShock = [82.24, 81.57, 80.88, 79.63, 77.85];
+  function _lgamma(z) {
+    const c = [
+      76.18009172947146, -86.50532032941677, 24.01409824083091,
+      -1.231739572450155, 0.001208650973866179, -0.000005395239384953
+    ];
+    let x = z, y = z, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    let ser = 1.000000000190015;
+    for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
 
-    const postImfCf = {
-      fiscal:   [80.72, 76.51, 71.98, 66.65, 60.61],
-      balanced: [81.18, 77.69, 73.86, 69.26, 63.92],
-      social:   [81.18, 77.98, 74.65, 70.67, 66.07]
+  function _betacf(a, b, x) {
+    const MAXIT = 200, EPS = 3e-14, FPMIN = 1e-300;
+    const qab = a + b, qap = a + 1.0, qam = a - 1.0;
+    let c = 1.0, d = 1.0 - qab * x / qap;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    d = 1.0 / d;
+    let h = d;
+    for (let m = 1; m <= MAXIT; m++) {
+      const m2 = 2 * m;
+      let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1.0 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1.0 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1.0 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1.0 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1.0 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1.0 / d;
+      const del = d * c;
+      h *= del;
+      if (Math.abs(del - 1.0) < EPS) break;
+    }
+    return h;
+  }
+
+  function _betainc(a, b, x) {
+    if (x <= 0.0) return 0.0;
+    if (x >= 1.0) return 1.0;
+    const bt = Math.exp(_lgamma(a + b) - _lgamma(a) - _lgamma(b) + a * Math.log(x) + b * Math.log(1.0 - x));
+    if (x < (a + 1.0) / (a + b + 2.0)) return bt * _betacf(a, b, x) / a;
+    return 1.0 - bt * _betacf(b, a, 1.0 - x) / b;
+  }
+
+  function _studentTCdf(t, nu = 5.5) {
+    if (t === 0) return 0.5;
+    const x = nu / (nu + t * t);
+    const ib = 0.5 * _betainc(nu / 2.0, 0.5, x);
+    return t > 0 ? 1.0 - ib : ib;
+  }
+
+  function _studentTPpf(u, nu = 5.5) {
+    if (u <= 0) return -1e9;
+    if (u >= 1) return 1e9;
+    if (Math.abs(u - 0.5) < 1e-15) return 0.0;
+    const sign = u < 0.5 ? -1.0 : 1.0;
+    const target = u < 0.5 ? 1.0 - u : u;
+    let lo = 0.0, hi = 50.0;
+    while (_studentTCdf(hi, nu) < target) hi *= 2.0;
+    for (let i = 0; i < 80; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (_studentTCdf(mid, nu) < target) lo = mid; else hi = mid;
+    }
+    return sign * 0.5 * (lo + hi);
+  }
+
+  function _skewTQuantile(tau, xi, nu = 5.5) {
+    const t = Math.min(Math.max(tau, 1e-6), 1.0 - 1e-6);
+    const x = Math.max(xi, 0.25);
+    const p0 = 1.0 / (1.0 + x * x);
+    if (t < p0) return (1.0 / x) * _studentTPpf((t * (1.0 + x * x)) / 2.0, nu);
+    return x * _studentTPpf(0.5 + (t - p0) / (2.0 * (1.0 - p0)), nu);
+  }
+
+  function _runTrajectoryJS(sc) {
+    const c = SLIDE07_CFG;
+    let gdp_b = c.gdp_t * 1000.0;
+    let d_prev = c.d_init;
+    let alpha_fx = c.alpha_fx_init;
+    const mult = _stateMult(sc.fci, c.m_low, c.m_high);
+    const decay = [1.0, 0.65, 0.42, 0.27, 0.18];
+
+    let pi_base_curr = c.pi_init, i_cbe_base_curr = c.i_cbe_init, i_dom_base_curr = c.i_dom_init;
+    let d_base_prev = c.d_init, alpha_fx_base = c.alpha_fx_init, gfn_prev = 30.56;
+    let delta_pi_prev = 0.0, delta_i_cbe_prev = 0.0, delta_i_dom_prev = 0.0, delta_i_fx_prev = 0.0;
+    const rows = [];
+
+    for (let h = 0; h < 5; h++) {
+      const w = decay[h];
+      const brent_d = sc.brent * w;
+      const wheat_dp = (sc.wheat / 100.0) * w;
+      const glob_rate_d = (sc.rateBps / 10000.0) * w;
+      const eps_fx = (sc.fxPct / 100.0) * (h === 0 ? 1.0 : 0.25 * w);
+      const tau_pass = h === 0 ? sc.tau : sc.tau * 0.5;
+      const egp_usd_t = c.egp_usd * (1.0 + eps_fx);
+
+      if (h > 0) {
+        pi_base_curr = Math.max(0.08, 0.62 * pi_base_curr + 0.38 * c.pi_target);
+        i_cbe_base_curr = Math.max(0.115, i_cbe_base_curr - 0.014);
+      }
+      i_dom_base_curr = Math.max(0.135, i_dom_base_curr - c.i_dom_step[h]);
+      const defl_ref = c.defl_sched[h], g_real_ref = c.g_real_sched[h], sfa_ref = c.sfa_sched[h];
+
+      const pi_shock = c.fx_cpi_pt * eps_fx + c.fuel_cpi_pt * tau_pass + c.wheat_cpi_pt * wheat_dp;
+      const delta_pi_t = 0.62 * delta_pi_prev + pi_shock;
+      const pi_t = Math.max(0.05, pi_base_curr + delta_pi_t);
+      const defl_t = defl_ref + 0.30 * Math.max(0.0, delta_pi_t);
+      const y_hat = (
+        -0.12 * Math.max(0.0, delta_i_cbe_prev - delta_pi_t)
+        - 0.028 * mult * Math.max(0.0, tau_pass)
+        - 0.00022 * Math.max(0.0, brent_d)
+        - 0.015 * Math.max(0.0, eps_fx)
+        - 0.08 * Math.max(0.0, glob_rate_d)
+        - 0.003 * Math.max(0.0, sc.fci) * w
+      );
+      const g_real_t = Math.max(0.02, Math.min(0.075, g_real_ref + y_hat));
+      const g_nom_t = (1.0 + g_real_t) * (1.0 + defl_t) - 1.0;
+
+      if (h >= 1) gdp_b = gdp_b * (1.0 + g_nom_t);
+
+      const brent_t = c.brent_base + brent_d;
+      const collar_covered = Math.max(0.0, Math.min(brent_t, c.collar_high) - c.collar_low);
+      const brent_net_d = brent_d - c.oil_hedge * collar_covered;
+      const fuel_gross_b = (brent_net_d * egp_usd_t + c.brent_base * (egp_usd_t - c.egp_usd)) * (c.fuel_mmbbl / 1000.0) * 1.12;
+      const fuel_base_pool = c.brent_base * c.egp_usd * (c.fuel_mmbbl / 1000.0) * 0.35;
+      const fuel_sav_tau = tau_pass * (fuel_base_pool + Math.max(0.0, fuel_gross_b));
+      const net_fuel_b = fuel_gross_b - fuel_sav_tau;
+      const wheat_b = ((c.wheat_base * (1.0 + wheat_dp) * egp_usd_t) - (c.wheat_base * c.egp_usd)) * (c.wheat_mmt / 1000.0);
+      const ren_usd_m = sc.renewGw > 0 ? sc.renewGw * c.ren_save_per_gw_m : 0.0;
+      const ren_egp_b = sc.renewGw > 0 ? (ren_usd_m / 1000.0) * egp_usd_t : 0.0;
+      const comm_cost_b = net_fuel_b + wheat_b - ren_egp_b;
+      const comm_pct_gdp = (comm_cost_b / gdp_b) * 100.0;
+
+      const taylor_dev = c.phi_pi * delta_pi_t + 0.65 * glob_rate_d + c.phi_y * Math.max(0.0, y_hat);
+      const delta_i_cbe_t = c.rho_i * delta_i_cbe_prev + (1.0 - c.rho_i) * taylor_dev;
+      const debt_excess = Math.max(0.0, d_prev - d_base_prev);
+      const gfn_excess = Math.max(0.0, gfn_prev - 30.56);
+      const prem_t = (
+        c.kappa_d * debt_excess + c.kappa_gfn * gfn_excess
+        + 0.0004 * Math.max(0.0, brent_d) + 0.006 * Math.max(0.0, eps_fx)
+        + 0.002 * Math.max(0.0, sc.fci) * w
+      );
+      const delta_i_dom_t = (1.0 - c.mu_dom) * delta_i_dom_prev + c.mu_dom * (delta_i_cbe_t + prem_t);
+      const i_dom_eff_t = Math.max(0.08, i_dom_base_curr + delta_i_dom_t);
+      const delta_i_fx_t = (1.0 - c.mu_fx) * delta_i_fx_prev + c.mu_fx * (glob_rate_d + (h === 0 ? 0.80 : 0.56) * prem_t);
+      const i_fx_eff_t = Math.max(0.02, c.i_fx_init + delta_i_fx_t);
+
+      const rev_growth_delta_pct = c.rev_gdp * (g_real_t - g_real_ref) * 100.0;
+      const revenues_pct_gdp = Math.max(5.0, c.rev_gdp * 100.0 + rev_growth_delta_pct);
+      const pb_t = c.pb_base - comm_pct_gdp + rev_growth_delta_pct;
+      const sfa_t = sfa_ref + 0.35 * Math.max(0.0, eps_fx);
+
+      const alpha_prev = alpha_fx;
+      const dom_share = 1.0 - alpha_prev;
+      const dom_comp = ((1.0 + i_dom_eff_t) / (1.0 + g_nom_t)) * dom_share * d_prev;
+      const fx_comp = (((1.0 + i_fx_eff_t) * (1.0 + eps_fx)) / (1.0 + g_nom_t)) * alpha_prev * d_prev;
+      const d_t = Math.max(10.0, dom_comp + fx_comp - pb_t + sfa_t);
+      const fx_debt_pct_gdp = Math.min(0.65 * d_t, Math.max(0.05 * d_t, fx_comp));
+      alpha_fx = fx_debt_pct_gdp / d_t;
+
+      const int_dom = i_dom_eff_t * dom_share * d_prev / (1.0 + g_nom_t);
+      const int_fx = i_fx_eff_t * (1.0 + eps_fx) * alpha_prev * d_prev / (1.0 + g_nom_t);
+      const tot_int = int_dom + int_fx;
+      const overall_def = tot_int - pb_t;
+      const amort_dom = c.mu_dom * dom_share * d_prev / (1.0 + g_nom_t);
+      const amort_fx = c.mu_fx * alpha_prev * d_prev * (1.0 + eps_fx) / (1.0 + g_nom_t);
+      const gfn_t = overall_def + amort_dom + amort_fx;
+
+      const rev_egp_b = gdp_b * (revenues_pct_gdp / 100.0);
+      const int_egp_b = gdp_b * (tot_int / 100.0);
+      const fs_egp_b = Math.max(0.0, rev_egp_b - int_egp_b - Math.max(0.0, comm_cost_b));
+      const int_rev = (tot_int / revenues_pct_gdp) * 100.0;
+
+      rows.push({
+        horizon_idx: h + 1, debt_pct_gdp: _cz(d_t, 2), primary_balance_pct_gdp: _cz(pb_t, 2),
+        overall_deficit_pct_gdp: _cz(overall_def, 2), interest_pct_gdp: _cz(tot_int, 2),
+        interest_to_revenue_pct: _cz(int_rev, 2), revenues_pct_gdp: _cz(revenues_pct_gdp, 2),
+        fiscal_space_egp_b: _cz(fs_egp_b, 1), gfn_pct_gdp: _cz(gfn_t, 2),
+        inflation_pct: _cz(pi_t * 100.0, 2), eff_dom_rate_pct: _cz(i_dom_eff_t * 100.0, 2),
+        real_gdp_growth_pct: _cz(g_real_t * 100.0, 2), nom_gdp_growth_pct: _cz(g_nom_t * 100.0, 4),
+        eff_fx_rate_pct: _cz(i_fx_eff_t * 100.0, 4), net_commodity_cost_egp_b: _cz(comm_cost_b, 2),
+        fx_debt_share_pct: _cz(alpha_fx * 100.0, 2), sfa_pct_gdp: _cz(sfa_t, 2),
+        deflator_pct: _cz(defl_t * 100.0, 3), renewable_gas_savings_usd_m: _cz(ren_usd_m, 1)
+      });
+
+      const g_nom_base = (1.0 + g_real_ref) * (1.0 + defl_ref) - 1.0;
+      const dom_b = ((1.0 + i_dom_base_curr) / (1.0 + g_nom_base)) * (1.0 - alpha_fx_base) * d_base_prev;
+      const fx_b = ((1.0 + c.i_fx_init) / (1.0 + g_nom_base)) * alpha_fx_base * d_base_prev;
+      const d_base_next = Math.max(10.0, dom_b + fx_b - c.pb_base + sfa_ref);
+      alpha_fx_base = Math.min(0.65 * d_base_next, Math.max(0.05 * d_base_next, fx_b)) / d_base_next;
+      d_base_prev = d_base_next;
+
+      d_prev = d_t; gfn_prev = gfn_t; delta_pi_prev = delta_pi_t;
+      delta_i_cbe_prev = delta_i_cbe_t; delta_i_dom_prev = delta_i_dom_t; delta_i_fx_prev = delta_i_fx_t;
+    }
+    return rows;
+  }
+
+  function _computeDarJS(traj, sc) {
+    const stress_score = Math.max(0.0, sc.fci) * 0.25 + Math.max(0.0, sc.brent) / 40.0 + Math.max(0.0, sc.rateBps) / 300.0 + Math.max(0.0, sc.fxPct) / 35.0;
+    const xi = 1.32 + Math.min(0.65, stress_score * 0.35);
+    const z50 = _skewTQuantile(0.50, xi, 5.5);
+    const z95 = _skewTQuantile(0.95, xi, 5.5);
+    return traj.map((row) => {
+      const sigma_h = SLIDE07_CFG.dar_base_sigma * Math.sqrt(row.horizon_idx) * (1.0 + 0.18 * stress_score);
+      return _cz(row.debt_pct_gdp + sigma_h * (z95 - z50), 2);
+    });
+  }
+
+  function _solveSimplexLP(c_obj, rowsA, rhs, ub) {
+    const nVars = c_obj.length, nGe = rowsA.length, nUb = nVars, m = nGe + nUb;
+    const totalCols = nVars + nGe + nUb + nGe;
+    const tab = Array.from({ length: m + 1 }, () => new Float64Array(totalCols + 1));
+    for (let i = 0; i < nGe; i++) {
+      const flip = rhs[i] < -1e-12;
+      for (let j = 0; j < nVars; j++) tab[i][j] = flip ? -rowsA[i][j] : rowsA[i][j];
+      tab[i][nVars + i] = flip ? 1.0 : -1.0;
+      tab[i][nVars + nGe + nUb + i] = 1.0;
+      tab[i][totalCols] = Math.abs(rhs[i]);
+    }
+    for (let j = 0; j < nVars; j++) {
+      const r = nGe + j;
+      tab[r][j] = 1.0;
+      tab[r][nVars + nGe + j] = 1.0;
+      tab[r][totalCols] = ub[j];
+    }
+    const basis = [];
+    for (let i = 0; i < nGe; i++) basis.push(nVars + nGe + nUb + i);
+    for (let j = 0; j < nVars; j++) basis.push(nVars + nGe + j);
+
+    const pivot = (pr, pc) => {
+      const piv = tab[pr][pc];
+      for (let j = 0; j <= totalCols; j++) tab[pr][j] /= piv;
+      for (let r = 0; r <= m; r++) {
+        if (r === pr) continue;
+        const f = tab[r][pc];
+        if (Math.abs(f) < 1e-15) continue;
+        for (let j = 0; j <= totalCols; j++) tab[r][j] -= f * tab[pr][j];
+      }
+      basis[pr] = pc;
     };
-    const severeCf = {
-      fiscal:   [81.11, 77.28, 73.22, 68.36, 62.70],
-      balanced: [81.57, 78.33, 74.85, 70.59, 65.54],
-      social:   [81.57, 78.74, 75.90, 72.41, 68.25]
+
+    const runSimplex = (maxCol) => {
+      for (let iter = 0; iter < 500; iter++) {
+        let pc = -1, minRc = -1e-11;
+        for (let j = 0; j < maxCol; j++) {
+          if (tab[m][j] < minRc) { minRc = tab[m][j]; pc = j; }
+        }
+        if (pc === -1) break;
+        let pr = -1, minRatio = Infinity;
+        for (let i = 0; i < m; i++) {
+          const a = tab[i][pc];
+          if (a > 1e-11) {
+            const ratio = tab[i][totalCols] / a;
+            if (ratio < minRatio - 1e-12) { minRatio = ratio; pr = i; }
+          }
+        }
+        if (pr === -1) break;
+        pivot(pr, pc);
+      }
     };
 
-    const sevRaw = Math.max(0, Math.min(1.5, (brent / 18) * 0.42 + (rateBps / 100) * 0.25 + (fxPct / 10) * 0.38 - (renewGw / 10) * 0.08));
-    let debt, dar95, fiscalSpace, gfn, primarySurplus, overallDeficit, inflation, realGrowth;
-    let shockCurve, cfCurves, bundles;
+    for (let j = 0; j < nVars + nGe + nUb; j++) {
+      let s = 0;
+      for (let i = 0; i < nGe; i++) s -= tab[i][j];
+      tab[m][j] = s;
+    }
+    let sRhs = 0;
+    for (let i = 0; i < nGe; i++) sRhs -= tab[i][totalCols];
+    tab[m][totalCols] = sRhs;
+    runSimplex(totalCols);
 
-    if (isExactBase) {
-      debt = 78.15; dar95 = 86.55; fiscalSpace = 1467.6; gfn = 30.56;
-      primarySurplus = 5.00; overallDeficit = 5.56; inflation = 13.90; realGrowth = 5.40;
-      shockCurve = baseShock;
-      cfCurves = { fiscal: baseShock, balanced: baseShock, social: baseShock };
-      bundles = {
-        fiscal:   { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '8.35 ت', inf: '+0.00 نقطة' },
-        balanced: { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '8.35 ت', inf: '+0.00 نقطة' },
-        social:   { fuel: 'دون تعديل (0%)', takaful: '0.00%', capex: '0.00%', tax: '0.00%', maturity: '0.0%', pb: '5.00%', gfn: '30.56%', space4y: '8.35 ت', inf: '+0.00 نقطة' }
-      };
-    } else if (isExactPostImf) {
-      debt = 81.31; dar95 = 93.55; fiscalSpace = 1147.5; gfn = 32.12;
-      primarySurplus = 4.87; overallDeficit = 6.86; inflation = 15.17; realGrowth = 4.57;
-      shockCurve = postImfShock;
-      cfCurves = postImfCf;
-      bundles = {
-        fiscal:   { fuel: '11.1%', takaful: '0.12%', capex: '0.0%', tax: '0.35%', maturity: '1.5%', pb: '5.45%', gfn: '30.62%', space4y: '7.84 ت', inf: '+1.22 نقطة' },
-        balanced: { fuel: '5.6%',  takaful: '0.08%', capex: '0.0%', tax: '0.03%', maturity: '0.0%', pb: '5.00%', gfn: '31.99%', space4y: '7.26 ت', inf: '+0.61 نقطة' },
-        social:   { fuel: '0.0%',  takaful: '0.22%', capex: '0.0%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '31.99%', space4y: '7.35 ت', inf: '+0.00 نقطة' }
-      };
-    } else if (isExactSevere) {
-      debt = 82.24; dar95 = 97.70; fiscalSpace = 944.0; gfn = 32.99;
-      primarySurplus = 4.33; overallDeficit = 7.70; inflation = 15.01; realGrowth = 4.53;
-      shockCurve = severeShock;
-      cfCurves = severeCf;
-      bundles = {
-        fiscal:   { fuel: '37.0%', takaful: '0.41%', capex: '0.0%',  tax: '0.35%', maturity: '0.6%', pb: '5.45%', gfn: '31.49%', space4y: '7.10 ت', inf: '+4.07 نقطة' },
-        balanced: { fuel: '14.0%', takaful: '0.20%', capex: '0.08%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '32.32%', space4y: '6.86 ت', inf: '+1.54 نقطة' },
-        social:   { fuel: '0.0%',  takaful: '0.22%', capex: '0.62%', tax: '0.35%', maturity: '0.0%', pb: '5.00%', gfn: '32.32%', space4y: '6.60 ت', inf: '+0.00 نقطة' }
-      };
-    } else {
-      const t = Math.min(1, sevRaw);
-      const t2 = Math.max(0, Math.min(1, (sevRaw - 0.72) / 0.55));
-      const renewLift = (renewGw - 5) * 0.08;
-      debt = 78.15 + 3.16 * t + 0.93 * t2 - renewLift * 0.5;
-      dar95 = 86.55 + 7.00 * t + 4.15 * t2;
-      fiscalSpace = 1467.6 - 320.1 * t - 203.5 * t2 + renewGw * 6.5;
-      gfn = 30.56 + 1.56 * t + 0.87 * t2;
-      primarySurplus = Math.max(4.25, 5.00 - 0.13 * t - 0.54 * t2);
-      overallDeficit = 5.56 + 1.30 * t + 0.84 * t2;
-      inflation = 13.90 + 1.27 * t + 0.15 * t2;
-      realGrowth = Math.max(4.30, 5.40 - 0.83 * t - 0.04 * t2);
-      shockCurve = lerpArr(baseShock, postImfShock, t).map((v, idx) => +(v + (severeShock[idx] - postImfShock[idx]) * t2 - renewLift * 0.25).toFixed(2));
-      cfCurves = {
-        fiscal:   lerpArr(baseShock, postImfCf.fiscal, t).map((v, idx) => +(v + (severeCf.fiscal[idx] - postImfCf.fiscal[idx]) * t2 - renewLift * 0.3).toFixed(2)),
-        balanced: lerpArr(baseShock, postImfCf.balanced, t).map((v, idx) => +(v + (severeCf.balanced[idx] - postImfCf.balanced[idx]) * t2 - renewLift * 0.3).toFixed(2)),
-        social:   lerpArr(baseShock, postImfCf.social, t).map((v, idx) => +(v + (severeCf.social[idx] - postImfCf.social[idx]) * t2 - renewLift * 0.3).toFixed(2))
-      };
-      const fFuel = (11.1 * t + 25.9 * t2).toFixed(1) + '%';
-      const bFuel = (5.6 * t + 8.4 * t2).toFixed(1) + '%';
-      const fsBal = Math.max(5.50, 8.35 - 1.09 * t - 0.40 * t2 + renewGw * 0.03).toFixed(2);
-      bundles = {
-        fiscal:   { fuel: fFuel, takaful: (0.12 * t + 0.29 * t2).toFixed(2) + '%', capex: '0.0%', tax: (0.35 * Math.min(1, t * 1.2)).toFixed(2) + '%', maturity: (1.5 * t).toFixed(1) + '%', pb: (5.00 + 0.45 * Math.min(1, t + 0.2)).toFixed(2) + '%', gfn: (30.56 + 0.93 * t2).toFixed(2) + '%', space4y: (+fsBal + 0.58 * t - 0.34 * t2).toFixed(2) + ' ت', inf: '+' + (1.22 * t + 2.85 * t2).toFixed(2) + ' نقطة' },
-        balanced: { fuel: bFuel, takaful: (0.08 * t + 0.12 * t2).toFixed(2) + '%', capex: (0.08 * t2).toFixed(2) + '%', tax: (0.03 + 0.32 * t2).toFixed(2) + '%', maturity: '0.0%', pb: '5.00%', gfn: (30.56 + 1.43 * t + 0.33 * t2).toFixed(2) + '%', space4y: fsBal + ' ت', inf: '+' + (0.61 * t + 0.93 * t2).toFixed(2) + ' نقطة' },
-        social:   { fuel: '0.0%', takaful: (0.22 * Math.min(1, t + 0.15)).toFixed(2) + '%', capex: (0.62 * t2).toFixed(2) + '%', tax: (0.35 * Math.min(1, t * 1.2)).toFixed(2) + '%', maturity: '0.0%', pb: '5.00%', gfn: (30.56 + 1.43 * t + 0.33 * t2).toFixed(2) + '%', space4y: (+fsBal + 0.09 * t - 0.35 * t2).toFixed(2) + ' ت', inf: '+0.00 نقطة' }
-      };
+    for (let i = 0; i < m; i++) {
+      if (basis[i] >= nVars + nGe + nUb) {
+        for (let j = 0; j < nVars + nGe + nUb; j++) {
+          if (Math.abs(tab[i][j]) > 1e-9) { pivot(i, j); break; }
+        }
+      }
     }
 
+    tab[m].fill(0);
+    for (let j = 0; j < nVars; j++) tab[m][j] = c_obj[j];
+    for (let i = 0; i < m; i++) {
+      const bCol = basis[i];
+      const cb = bCol < nVars ? c_obj[bCol] : 0.0;
+      if (Math.abs(cb) > 1e-15) {
+        for (let j = 0; j < nVars + nGe + nUb; j++) tab[m][j] -= cb * tab[i][j];
+        tab[m][totalCols] -= cb * tab[i][totalCols];
+      }
+    }
+    runSimplex(nVars + nGe + nUb);
+
+    const x = new Array(nVars).fill(0);
+    for (let i = 0; i < m; i++) {
+      if (basis[i] < nVars) x[basis[i]] = Math.max(0.0, tab[i][totalCols]);
+    }
+    return x;
+  }
+
+  function _solveParetoJS(y1, sc) {
+    const c = SLIDE07_CFG;
+    const mult = _stateMult(sc.fci, c.m_low, c.m_high);
+    const a_fuel = 3.2, a_cash = -1.0, a_capex = Math.max(0.55, 1.0 - c.rev_gdp * mult), a_tax = 1.0;
+    const dom_debt = y1.debt_pct_gdp * (1.0 - y1.fx_debt_share_pct / 100.0);
+    const pb_gap = Math.max(0.0, 5.0 - y1.primary_balance_pct_gdp);
+    const gfn_gap = Math.max(0.0, y1.gfn_pct_gdp - 34.0);
+    const is_stressed = (pb_gap > 0.05) || (gfn_gap > 0.05);
+
+    const profiles = {
+      fiscal:   { u0_max: 0.45, u4_max: 0.35, shield: 0.35, extra_soc: 0.0, pb_bonus: is_stressed ? 0.45 : 0.0, gfn_tight: is_stressed ? 1.50 : 0.0, w: [0.85, 1.25, 3.40, 0.70, 0.55, 1000.0, 1000.0] },
+      balanced: { u0_max: 0.14, u4_max: 0.35, shield: 0.45, extra_soc: is_stressed ? 0.08 : 0.0, pb_bonus: 0.0, gfn_tight: 0.0, w: [1.45, 0.95, 1.95 * Math.max(0.85, mult), 0.90, 0.55, 1000.0, 1000.0] },
+      social:   { u0_max: 0.05, u4_max: 0.35, shield: 0.55, extra_soc: is_stressed ? 0.22 : 0.0, pb_bonus: 0.0, gfn_tight: 0.0, w: [8.50, 0.70, 1.45, 0.85, 0.50, 1000.0, 1000.0] }
+    };
+
+    const out = {};
+    for (const [key, p] of Object.entries(profiles)) {
+      const ub = [p.u0_max, 1.20 - p.extra_soc, 1.50, 0.25, p.u4_max, 15.0, 25.0];
+      const rowsA = [
+        [a_fuel, a_cash, a_capex, 0.0, a_tax, 1.0, 0.0],
+        [a_fuel, a_cash, a_capex, dom_debt, a_tax, 0.0, 1.0],
+        [-p.shield * a_fuel, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ];
+      const rhs = [
+        pb_gap + p.pb_bonus - a_cash * p.extra_soc,
+        gfn_gap + p.gfn_tight - a_cash * p.extra_soc,
+        -p.extra_soc
+      ];
+      const x = _solveSimplexLP(p.w, rowsA, rhs, ub);
+      const u0 = x[0], u1 = x[1] + p.extra_soc, u2 = x[2], u3 = x[3], u4 = x[4];
+      const pb_gain = a_fuel * u0 + a_cash * u1 + a_capex * u2 + a_tax * u4;
+      const gfn_cut = pb_gain + dom_debt * u3;
+      out[key] = {
+        fuel_pct: _cz(u0 * 100.0, 1),
+        takaful_pct: _cz(u1, 2),
+        capex_pct: _cz(u2, 2),
+        maturity_pct: _cz(u3 * 100.0, 1),
+        tax_pct: _cz(u4, 2),
+        new_pb: _cz(y1.primary_balance_pct_gdp + pb_gain, 2),
+        new_gfn: _cz(Math.max(0.0, y1.gfn_pct_gdp - gfn_cut), 2),
+        cpi_impact: _cz(u0 * 11.0, 2)
+      };
+    }
+    return out;
+  }
+
+  function _computeCounterfactualsJS(traj, pMap, sc) {
+    const c = SLIDE07_CFG;
+    const gdp_b0 = c.gdp_t * 1000.0;
+    const pb_persistence = [1.0, 0.90, 0.80, 0.72, 0.65];
+    const decay = [1.0, 0.65, 0.42, 0.27, 0.18];
+    const yr1_pb = traj[0].primary_balance_pct_gdp;
+    const sfa_profiles = {
+      fiscal:   [2.10, 1.25, 0.98, 0.78, 0.65],
+      balanced: [2.10, 1.30, 1.00, 0.80, 0.65],
+      social:   [2.10, 1.50, 1.25, 1.05, 0.90]
+    };
+    const pb_mt_bonus = {
+      fiscal:   [0.0, 0.35, 0.45, 0.50, 0.50],
+      balanced: [0.0, 0.25, 0.35, 0.40, 0.40],
+      social:   [0.0, 0.10, 0.15, 0.20, 0.20]
+    };
+    const cred_bonus = { fiscal: 0.0125, balanced: 0.011, social: 0.008 };
+
+    const out = {};
+    for (const [key, b] of Object.entries(pMap)) {
+      const pb_gain_1 = Math.max(0.0, b.new_pb - yr1_pb);
+      const u3 = b.maturity_pct / 100.0, u4 = b.tax_pct / 100.0;
+      const has_policy = pb_gain_1 > 1e-4 || u3 > 1e-4 || u4 > 1e-4 || b.fuel_pct > 1e-4 || b.capex_pct > 1e-4;
+      const mu_dom_cf = Math.max(0.20, c.mu_dom * (1.0 - u3));
+      const sfa_sched = sfa_profiles[key], pb_bonus = pb_mt_bonus[key], cred_step = cred_bonus[key];
+
+      let d_prev = c.d_init, alpha_fx = c.alpha_fx_init, i_dom_cf_prev = c.i_dom_init, gdp_curr_b = gdp_b0;
+      let cum_fs_4y_b = 0.0;
+      const cf_debt = [];
+      for (let h = 0; h < 5; h++) {
+        const row = traj[h], w_p = pb_persistence[h], w_dec = decay[h];
+        const eps_fx = (sc.fxPct / 100.0) * (h === 0 ? 1.0 : 0.25 * w_dec);
+        const i_fx_eff_t = row.eff_fx_rate_pct / 100.0;
+        let pb_cf, i_dom_eff_t, g_nom_t, sfa_t;
+        if (!has_policy) {
+          pb_cf = row.primary_balance_pct_gdp;
+          i_dom_eff_t = row.eff_dom_rate_pct / 100.0;
+          g_nom_t = row.nom_gdp_growth_pct / 100.0;
+          sfa_t = row.sfa_pct_gdp;
+        } else {
+          const ren_pb_mt = h >= 1 ? 0.04 * sc.renewGw : 0.0;
+          pb_cf = Math.max(5.0, row.primary_balance_pct_gdp + pb_gain_1 * w_p) + pb_bonus[h] + (h > 0 ? u4 * 100.0 * 0.40 : 0.0) + ren_pb_mt;
+          if (h === 0) {
+            i_dom_eff_t = Math.max(0.08, (row.eff_dom_rate_pct / 100.0) - (u3 > 0 ? 0.008 * u3 : 0.0));
+            g_nom_t = row.nom_gdp_growth_pct / 100.0;
+          } else {
+            const cred_yield = Math.max(0.120, (row.eff_dom_rate_pct / 100.0) - cred_step * h - 0.008 * u3 * h);
+            i_dom_eff_t = (1.0 - mu_dom_cf) * i_dom_cf_prev + mu_dom_cf * cred_yield;
+            const g_real_cf = Math.min(0.072, Math.max(row.real_gdp_growth_pct / 100.0, c.g_real_sched[h] - 0.002 * w_dec));
+            g_nom_t = (1.0 + g_real_cf) * (1.0 + row.deflator_pct / 100.0) - 1.0;
+          }
+          sfa_t = sfa_sched[h];
+        }
+        if (h >= 1) gdp_curr_b = gdp_curr_b * (1.0 + g_nom_t);
+        const dom_share = 1.0 - alpha_fx;
+        const dom_comp = ((1.0 + i_dom_eff_t) / (1.0 + g_nom_t)) * dom_share * d_prev;
+        const fx_comp = (((1.0 + i_fx_eff_t) * (1.0 + eps_fx)) / (1.0 + g_nom_t)) * alpha_fx * d_prev;
+        const d_cf = Math.max(10.0, dom_comp + fx_comp - pb_cf + sfa_t);
+        alpha_fx = Math.min(0.65 * d_cf, Math.max(0.05 * d_cf, fx_comp)) / d_cf;
+
+        const int_dom = i_dom_eff_t * dom_share * d_prev / (1.0 + g_nom_t);
+        const int_fx = i_fx_eff_t * (1.0 + eps_fx) * (1.0 - dom_share) * d_prev / (1.0 + g_nom_t);
+        const tot_int = int_dom + int_fx;
+        const rev_cf_pct_gdp = row.revenues_pct_gdp + u4 * 100.0 * w_p;
+        const rev_cf_b = gdp_curr_b * (rev_cf_pct_gdp / 100.0);
+        const int_cf_b = gdp_curr_b * (tot_int / 100.0);
+        const comm_b = Math.max(0.0, row.net_commodity_cost_egp_b);
+        const fs_cf_b = Math.max(0.0, rev_cf_b - int_cf_b - comm_b * (h === 0 ? 0.85 : 0.75));
+        if (h < 4) cum_fs_4y_b += fs_cf_b;
+        cf_debt.push(_cz(d_cf, 2));
+        d_prev = d_cf; i_dom_cf_prev = i_dom_eff_t;
+      }
+      out[key] = { curve: cf_debt, space4y_t: _cz(cum_fs_4y_b / 1000.0, 2) };
+    }
+    return out;
+  }
+
+  const OFFICIAL_BASELINE_CURVE = _runTrajectoryJS({ brent: 0, wheat: 0, rateBps: 0, fxPct: 0, tau: 0, fci: 0, renewGw: 0 }).map((r) => r.debt_pct_gdp);
+
+  function computeSimulationState(brent, rateBps, fxPct, renewGw, selectedBundleKey, wheat = 0, tau = 0, fci = 0) {
+    const sc = { brent: +brent || 0, wheat: +wheat || 0, rateBps: +rateBps || 0, fxPct: +fxPct || 0, tau: +tau || 0, fci: +fci || 0, renewGw: +renewGw || 0 };
+    const traj = _runTrajectoryJS(sc);
+    const dar = _computeDarJS(traj, sc);
+    const pMap = _solveParetoJS(traj[0], sc);
+    const cfs = _computeCounterfactualsJS(traj, pMap, sc);
+
+    const y1 = traj[0], dar95 = dar[0];
+    const isZero = Math.abs(sc.brent) < 1e-9 && Math.abs(sc.wheat) < 1e-9 && Math.abs(sc.rateBps) < 1e-9 && Math.abs(sc.fxPct) < 1e-9 && Math.abs(sc.tau) < 1e-9 && Math.abs(sc.renewGw) < 1e-9;
+
+    const fmtBundle = (k) => {
+      const b = pMap[k], cf = cfs[k];
+      return {
+        fuel: (isZero && b.fuel_pct === 0) ? 'دون تعديل (0%)' : `${b.fuel_pct.toFixed(1)}%`,
+        takaful: `${b.takaful_pct.toFixed(2)}%`,
+        capex: `${b.capex_pct.toFixed(2)}%`,
+        tax: `${b.tax_pct.toFixed(2)}%`,
+        maturity: `${b.maturity_pct.toFixed(1)}%`,
+        pb: `${b.new_pb.toFixed(2)}%`,
+        gfn: `${b.new_gfn.toFixed(2)}%`,
+        space4y: `${cf.space4y_t.toFixed(2)} ت`,
+        inf: `+${b.cpi_impact.toFixed(2)} نقطة`
+      };
+    };
+
+    const bundles = { fiscal: fmtBundle('fiscal'), balanced: fmtBundle('balanced'), social: fmtBundle('social') };
     const fmtComma = (val, dec) => {
       const parts = val.toFixed(dec).split('.');
       parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       return parts.join('.');
     };
-
     const bundleKey = selectedBundleKey || 'balanced';
+    const shockCurve = traj.map((r) => r.debt_pct_gdp);
+    const cfCurves = { fiscal: cfs.fiscal.curve, balanced: cfs.balanced.curve, social: cfs.social.curve };
     const activeGreenCurve = cfCurves[bundleKey] || cfCurves.balanced;
 
     return {
-      debt: `<bdi dir="ltr" class="ltr-token">${debt.toFixed(2)}%</bdi>`,
+      debt: `<bdi dir="ltr" class="ltr-token">${y1.debt_pct_gdp.toFixed(2)}%</bdi>`,
       dar95: `<bdi dir="ltr" class="ltr-token">${dar95.toFixed(2)}%</bdi>`,
-      fiscalSpace: `<bdi dir="ltr" class="ltr-token">${fmtComma(fiscalSpace, 1)}</bdi> <span style="font-size:14px;">م.ج</span>`,
-      gfn: `<bdi dir="ltr" class="ltr-token">${gfn.toFixed(2)}%</bdi>`,
-      surplusDeficit: `<bdi dir="ltr" class="ltr-token">${primarySurplus.toFixed(2)}% / ${overallDeficit.toFixed(2)}%</bdi>`,
-      inflation: `<bdi dir="ltr" class="ltr-token">${inflation.toFixed(2)}%</bdi>`,
-      realGrowth: realGrowth.toFixed(2) + '%',
-      gasSavingsUsdM: Math.round(renewGw * 200),
-      baselineCurve: officialBaseline,
+      fiscalSpace: `<bdi dir="ltr" class="ltr-token">${fmtComma(y1.fiscal_space_egp_b, 1)}</bdi> <span style="font-size:14px;">م.ج</span>`,
+      gfn: `<bdi dir="ltr" class="ltr-token">${y1.gfn_pct_gdp.toFixed(2)}%</bdi>`,
+      surplusDeficit: `<bdi dir="ltr" class="ltr-token">${y1.primary_balance_pct_gdp.toFixed(2)}% / ${y1.overall_deficit_pct_gdp.toFixed(2)}%</bdi>`,
+      inflation: `<bdi dir="ltr" class="ltr-token">${y1.inflation_pct.toFixed(2)}%</bdi>`,
+      realGrowth: y1.real_gdp_growth_pct.toFixed(2) + '%',
+      gasSavingsUsdM: Math.round(sc.renewGw * 200),
+      baselineCurve: OFFICIAL_BASELINE_CURVE,
       shockCurve: shockCurve,
       greenCurve: activeGreenCurve,
-      bundles: bundles
+      bundles: bundles,
+      raw: {
+        yr1_debt: y1.debt_pct_gdp, yr1_dar95: dar95, yr1_fs: y1.fiscal_space_egp_b,
+        yr1_gfn: y1.gfn_pct_gdp, yr1_pb: y1.primary_balance_pct_gdp, yr1_def: y1.overall_deficit_pct_gdp,
+        yr1_cpi: y1.inflation_pct, yr1_growth: y1.real_gdp_growth_pct, yr1_int_rev: y1.interest_to_revenue_pct,
+        bal_tax: pMap.balanced.tax_pct, bal_fuel: pMap.balanced.fuel_pct,
+        bal_4y_fs: cfs.balanced.space4y_t, bal_yr4_debt: cfs.balanced.curve[3], yr5_shock_debt: shockCurve[4],
+        fisc_yr4_debt: cfs.fiscal.curve[3], soc_yr4_debt: cfs.social.curve[3],
+        scenario: sc
+      }
     };
   }
 
   function renderDebtChartSvgContent(shockCurve, greenCurve, baselineCurve) {
-    const base = baselineCurve || [78.15, 74.98, 72.19, 69.32, 66.35];
-    const xs = [46, 152, 258, 364, 470];
-    const minY = 58.0;
-    const maxY = 85.0;
-    const mapY = (val) => +(98 - ((Math.max(minY, Math.min(maxY, val)) - minY) / (maxY - minY)) * 84).toFixed(1);
+    const base = baselineCurve || OFFICIAL_BASELINE_CURVE;
+    const xs = [56, 158, 260, 362, 464];
+    const allVals = base.concat(shockCurve).concat(greenCurve).concat([69.5]);
+    const rawMin = Math.min(...allVals);
+    const rawMax = Math.max(...allVals);
+    const tickStep = (rawMax - rawMin) <= 28 ? 5 : 10;
+    const minY = Math.floor((rawMin - 2) / tickStep) * tickStep;
+    const maxY = Math.ceil((rawMax + 2) / tickStep) * tickStep;
+    const mapY = (val) => +(98 - ((val - minY) / Math.max(1, maxY - minY)) * 84).toFixed(1);
     const yCeil = mapY(69.5);
     const basePts = base.map((v, i) => `${xs[i]},${mapY(v)}`).join(' ');
     const shockPts = shockCurve.map((v, i) => `${xs[i]},${mapY(v)}`).join(' ');
     const greenPts = greenCurve.map((v, i) => `${xs[i]},${mapY(v)}`).join(' ');
     const labels = ['26/27', '27/28', '28/29', '29/30', '30/31'];
+    const gridTicks = [];
+    for (let v = minY; v <= maxY; v += tickStep) gridTicks.push(v);
 
     return `
-      <line x1="34" y1="${yCeil}" x2="492" y2="${yCeil}" stroke="#C8A24E" stroke-width="1.3" stroke-dasharray="5 4" />
-      <text x="38" y="${(yCeil - 4).toFixed(1)}" fill="#D8B563" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">69.5% 2030 CEILING</text>
+      ${gridTicks.map((v) => {
+        const yy = mapY(v).toFixed(1);
+        return `<line x1="42" y1="${yy}" x2="492" y2="${yy}" stroke="rgba(148,163,184,0.16)" stroke-width="1" stroke-dasharray="3 3" /><text x="37" y="${(+yy + 3).toFixed(1)}" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="end">${v}%</text>`;
+      }).join('')}
+      <line x1="42" y1="${yCeil}" x2="492" y2="${yCeil}" stroke="#C8A24E" stroke-width="1.3" stroke-dasharray="5 4" />
+      <text x="46" y="${(yCeil - 4).toFixed(1)}" fill="#D8B563" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">69.5% 2030 CEILING</text>
       <polyline points="${basePts}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" opacity="0.82" />
       <polyline points="${shockPts}" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
       <polyline points="${greenPts}" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
       ${shockCurve.map((v, i) => `<circle cx="${xs[i]}" cy="${mapY(v)}" r="3" fill="#EF4444" />`).join('')}
       ${greenCurve.map((v, i) => `<circle cx="${xs[i]}" cy="${mapY(v)}" r="3.4" fill="#10B981" stroke="#07111F" stroke-width="1" />`).join('')}
       ${labels.map((lbl, i) => `<text x="${xs[i]}" y="114" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">${lbl}</text>`).join('')}
-      <text x="364" y="${Math.min(102, mapY(greenCurve[3]) + 11).toFixed(1)}" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">${greenCurve[3].toFixed(2)}%</text>
-      <text x="488" y="${Math.max(12, mapY(shockCurve[4]) - 5).toFixed(1)}" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${shockCurve[4].toFixed(2)}%</text>
-      <text x="488" y="${Math.min(104, mapY(greenCurve[4]) + 11).toFixed(1)}" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${greenCurve[4].toFixed(2)}%</text>
+      <text x="${xs[3]}" y="${Math.min(102, mapY(greenCurve[3]) + 11).toFixed(1)}" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">${greenCurve[3].toFixed(2)}%</text>
+      <text x="490" y="${Math.max(12, mapY(shockCurve[4]) - 5).toFixed(1)}" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${shockCurve[4].toFixed(2)}%</text>
+      <text x="490" y="${Math.min(104, mapY(greenCurve[4]) + 11).toFixed(1)}" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="end">${greenCurve[4].toFixed(2)}%</text>
     `;
   }
 
@@ -939,7 +1358,8 @@
   }
 
   function buildSlide07Html() {
-    const initial = computeSimulationState(18, 25, 10, 5, 'balanced');
+    const p = SLIDE07_PRESETS.post_imf;
+    const initial = computeSimulationState(p.brent, p.rate, p.fx, p.gw, 'balanced', p.wheat, p.tau, p.fci);
     const b = initial.bundles;
 
     const fmtInfHtml = (valStr) => {
@@ -953,7 +1373,7 @@
         ${renderSlideHeader({
           icon: ICONS.slidersControl,
           eyebrow: 'المحاكاة التفاعلية وبحوث العمليات (<bdi dir="ltr" class="ltr-token">HiGHS</bdi>) | الأثر (<bdi dir="ltr" class="mono-tabular">30%</bdi>)',
-          tag: 'SLIDE 07 // POST-IMF SIMULATOR',
+          tag: 'SLIDE 07 // POST-IMF 7-PARAM SIMULATOR',
           headline: 'محاكاة واقع ما بعد الصندوق ومفاضلة <bdi dir="ltr" class="mono-tabular">3</bdi> حزم مثلى لثني منحنى الدين نحو سقف <bdi dir="ltr" class="mono-tabular">69.5%</bdi>'
         })}
 
@@ -962,12 +1382,13 @@
             <div>
               <div class="sim-panel-head" style="margin-bottom:8px;">
                 <h3 class="sim-panel-title">محاكي صدمات ما بعد الصندوق</h3>
-                <span class="slide-criterion-tag">SOLVE: &lt;15 MS (8.6 MS)</span>
+                <span class="slide-criterion-tag">SOLVE: &lt;15 MS (5.6 MS)</span>
               </div>
 
               <div class="sim-presets-row" role="group" aria-label="سيناريوهات جاهزة">
-                <button type="button" class="sim-preset-btn" data-preset="baseline">مسار الأساس <bdi dir="ltr" class="ltr-token">26/27</bdi></button>
-                <button type="button" class="sim-preset-btn is-active" data-preset="post_imf">ما بعد الصندوق (<bdi dir="ltr" class="mono-tabular">14</bdi> ديسمبر)</button>
+                <button type="button" class="sim-preset-btn" data-preset="baseline">الأساس <bdi dir="ltr" class="ltr-token">26/27</bdi></button>
+                <button type="button" class="sim-preset-btn is-active" data-preset="post_imf">ما بعد الصندوق</button>
+                <button type="button" class="sim-preset-btn" data-preset="oil_rate">النفط والفائدة</button>
                 <button type="button" class="sim-preset-btn" data-preset="severe">تصعيد حاد</button>
               </div>
             </div>
@@ -975,10 +1396,10 @@
             <div class="sim-sliders-group">
               <div class="sim-slider-row">
                 <div class="sim-slider-label-row">
-                  <label for="sim-brent">صدمة برنت (<bdi dir="ltr" class="mono-tabular">0</bdi> إلى <bdi dir="ltr" class="mono-tabular">+30</bdi> دولار)</label>
+                  <label for="sim-brent">صدمة برنت (<bdi dir="ltr" class="mono-tabular">0</bdi> إلى <bdi dir="ltr" class="mono-tabular">+40</bdi> دولار)</label>
                   <span class="sim-slider-val" id="sim-brent-val">+18 $/bbl</span>
                 </div>
-                <input class="sim-range" id="sim-brent" type="range" min="0" max="30" step="1" value="18" />
+                <input class="sim-range" id="sim-brent" type="range" min="0" max="40" step="1" value="18" />
               </div>
 
               <div class="sim-slider-row">
@@ -991,10 +1412,10 @@
 
               <div class="sim-slider-row">
                 <div class="sim-slider-label-row">
-                  <label for="sim-fx">تغير الصرف (<bdi dir="ltr" class="mono-tabular">0%</bdi> إلى <bdi dir="ltr" class="mono-tabular">+10%</bdi>)</label>
+                  <label for="sim-fx">تغير الصرف (<bdi dir="ltr" class="mono-tabular">0%</bdi> إلى <bdi dir="ltr" class="mono-tabular">+20%</bdi>)</label>
                   <span class="sim-slider-val" id="sim-fx-val">+10.0%</span>
                 </div>
-                <input class="sim-range" id="sim-fx" type="range" min="0" max="10" step="0.5" value="10" />
+                <input class="sim-range" id="sim-fx" type="range" min="0" max="20" step="0.5" value="10" />
               </div>
 
               <div class="sim-slider-row">
@@ -1003,6 +1424,11 @@
                   <span class="sim-slider-val" id="sim-gw-val">+5 GW ($1,000M/yr)</span>
                 </div>
                 <input class="sim-range" id="sim-gw" type="range" min="0" max="10" step="1" value="5" />
+              </div>
+
+              <div class="sim-extra-params-strip" id="sim-extra-params">
+                <span>المعاملات السبعة الفعالة:</span>
+                <bdi dir="ltr" class="mono-tabular" id="sim-extra-params-val">Wheat -6% | tau 10% | FCI 0.7z</bdi>
               </div>
             </div>
 
@@ -1158,6 +1584,7 @@
     const rateValEl = section.querySelector('#sim-rate-val');
     const fxValEl = section.querySelector('#sim-fx-val');
     const gwValEl = section.querySelector('#sim-gw-val');
+    const extraValEl = section.querySelector('#sim-extra-params-val');
     const svgEl = section.querySelector('#sim-debt-svg');
     const presetButtons = Array.from(section.querySelectorAll('[data-preset]'));
     const bundleCards = Array.from(section.querySelectorAll('[data-bundle]'));
@@ -1165,12 +1592,9 @@
     if (!brentInput || !rateInput || !fxInput || !gwInput) return;
 
     let selectedBundle = 'balanced';
-
-    const PRESETS = {
-      baseline: { brent: 0,  rate: 0,   fx: 0,  gw: 0 },
-      post_imf: { brent: 18, rate: 25,  fx: 10, gw: 5 },
-      severe:   { brent: 30, rate: 200, fx: 10, gw: 0 }
-    };
+    let activeWheat = SLIDE07_PRESETS.post_imf.wheat;
+    let activeTau = SLIDE07_PRESETS.post_imf.tau;
+    let activeFci = SLIDE07_PRESETS.post_imf.fci;
 
     function syncUI(activePresetKey) {
       const brent = parseFloat(brentInput.value) || 0;
@@ -1178,12 +1602,13 @@
       const fx = parseFloat(fxInput.value) || 0;
       const gw = parseFloat(gwInput.value) || 0;
 
-      const state = computeSimulationState(brent, rate, fx, gw, selectedBundle);
+      const state = computeSimulationState(brent, rate, fx, gw, selectedBundle, activeWheat, activeTau, activeFci);
 
       if (brentValEl) brentValEl.textContent = `+${brent.toFixed(0)} $/bbl`;
       if (rateValEl) rateValEl.textContent = `+${rate.toFixed(0)} bps`;
       if (fxValEl) fxValEl.textContent = `+${fx.toFixed(1)}%`;
       if (gwValEl) gwValEl.textContent = `+${gw.toFixed(0)} GW ($${state.gasSavingsUsdM.toLocaleString('en-US')}M/yr)`;
+      if (extraValEl) extraValEl.textContent = `Wheat ${activeWheat >= 0 ? '+' : ''}${activeWheat}% | tau ${Math.round(activeTau * 100)}% | FCI ${activeFci.toFixed(1)}z`;
 
       if (svgEl) {
         svgEl.innerHTML = renderDebtChartSvgContent(state.shockCurve, state.greenCurve, state.baselineCurve);
@@ -1213,10 +1638,10 @@
 
       presetButtons.forEach((btn) => {
         const pKey = btn.getAttribute('data-preset');
-        const p = PRESETS[pKey];
+        const p = SLIDE07_PRESETS[pKey];
         const matches = activePresetKey
           ? pKey === activePresetKey
-          : (p && Math.abs(p.brent - brent) < 0.01 && Math.abs(p.rate - rate) < 0.01 && Math.abs(p.fx - fx) < 0.01 && Math.abs(p.gw - gw) < 0.01);
+          : (p && Math.abs(p.brent - brent) < 0.01 && Math.abs(p.rate - rate) < 0.01 && Math.abs(p.fx - fx) < 0.01 && Math.abs(p.gw - gw) < 0.01 && Math.abs(p.wheat - activeWheat) < 0.01 && Math.abs(p.tau - activeTau) < 0.001 && Math.abs(p.fci - activeFci) < 0.01);
         btn.classList.toggle('is-active', Boolean(matches));
       });
     }
@@ -1229,12 +1654,15 @@
     presetButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-preset');
-        const p = PRESETS[key];
+        const p = SLIDE07_PRESETS[key];
         if (!p) return;
         brentInput.value = String(p.brent);
         rateInput.value = String(p.rate);
         fxInput.value = String(p.fx);
         gwInput.value = String(p.gw);
+        activeWheat = p.wheat;
+        activeTau = p.tau;
+        activeFci = p.fci;
         syncUI(key);
       });
     });
@@ -1465,7 +1893,7 @@
       {
         code: '04 // BILINGUAL TYPST',
         title: 'تطابق فوري (<bdi dir="ltr" class="ltr-token">4 AR / 4 EN</bdi>)',
-        desc: 'تصدير <bdi dir="ltr" class="ltr-token">Typst PDF</bdi> عربي وإنجليزي بنفس البنية الرقمية (<bdi dir="ltr" class="ltr-token">Ref 718_852aa6</bdi>) دون تحذيرات أو أصفار آلية.'
+        desc: 'تصدير <bdi dir="ltr" class="ltr-token">Typst PDF</bdi> عربي وإنجليزي بنفس البنية الرقمية (<bdi dir="ltr" class="ltr-token">Ref 622_8626fc</bdi>) دون تحذيرات أو أصفار آلية.'
       }
     ];
 
@@ -1514,7 +1942,7 @@
               <div class="memo-pdf-front">
                 <img id="memo-brief-img" src="./assets/mansoub/brief_post_imf_ar_p01.png" alt="الصفحة الأولى من المذكرة الوزارية الرسمية لما بعد الصندوق بصيغة PDF" />
               </div>
-              <span class="memo-pdf-caption" id="memo-brief-caption">TYPST VECTOR A4 // 4 PAGES AR (REF 718_852aa6)</span>
+              <span class="memo-pdf-caption" id="memo-brief-caption">TYPST VECTOR A4 // 4 PAGES AR (REF 622_8626fc)</span>
             </div>
           </div>
 
@@ -1536,12 +1964,12 @@
     const ASSETS = {
       ar: {
         src: './assets/mansoub/brief_post_imf_ar_p01.png',
-        cap: 'TYPST VECTOR A4 // 4 PAGES AR (REF 718_852aa6)',
+        cap: 'TYPST VECTOR A4 // 4 PAGES AR (REF 622_8626fc)',
         alt: 'الصفحة الأولى من المذكرة الوزارية العربية الرسمية لما بعد الصندوق'
       },
       en: {
         src: './assets/mansoub/brief_post_imf_en_p01.png',
-        cap: 'TYPST VECTOR A4 // 4 PAGES EN (REF 718_852aa6)',
+        cap: 'TYPST VECTOR A4 // 4 PAGES EN (REF 622_8626fc)',
         alt: 'Page 1 of the English Ministerial Brief for Egypt Post-IMF 2027-2030 Program'
       }
     };
@@ -1666,7 +2094,7 @@
     const metrics = [
       {
         tag: 'SOLVER LATENCY',
-        num: '<bdi dir="ltr" class="ltr-token">&lt; 15 ms (8.6 ms)</bdi>',
+        num: '<bdi dir="ltr" class="ltr-token">&lt; 15 ms (5.6 ms)</bdi>',
         desc: 'زمن الحل الحتمي الكامل للمعادلات الست وبحوث العمليات <bdi dir="ltr" class="ltr-token">HiGHS</bdi>.',
         sub: 'ZERO-LLM-MATH // SCIPY + HIGHS'
       },
@@ -1686,7 +2114,7 @@
         tag: 'MINISTERIAL DOSSIER',
         num: '<bdi dir="ltr" class="mono-tabular">4</bdi> صفحات (<bdi dir="ltr" class="ltr-token">AR / EN</bdi>)',
         desc: 'تصدير <bdi dir="ltr" class="ltr-token">Typst PDF</bdi> من <bdi dir="ltr" class="mono-tabular">11</bdi> قسماً مع تعديل جراحي لكل فقرة منفردة.',
-        sub: '4 AR / 4 EN // REF 718_852AA6'
+        sub: '4 AR / 4 EN // REF 622_8626FC'
       },
       {
         tag: 'POST-IMF HORIZON',
@@ -1853,7 +2281,7 @@
           icon: ICONS.teamProfile,
           eyebrow: 'الفريق المتكامل والاستدامة | الفريق والاستدامة (<bdi dir="ltr" class="mono-tabular">15%</bdi>)',
           tag: 'SLIDE 13 // TEAM & SUSTAINABILITY',
-          headline: 'فريق مصري ثلاثي التخصص يجمع معمارية السياسات المالية وبحوث العمليات وأمن النظم'
+          headline: 'معمارية وبناء كامل بقيادة د. محمد أمير مع فرق مراجعة وضمان جودة الأرقام والأمن'
         })}
 
         <div class="slide-body-stage">
@@ -1862,63 +2290,63 @@
               <div>
                 <div class="team-card-head">
                   <div class="pillar-icon">${ICONS.teamProfile}</div>
-                  <span class="team-role-tag">ROLE 01 // LEAD ARCHITECT</span>
+                  <span class="team-role-tag">ROLE 01 // SOLE CORE ARCHITECT</span>
                 </div>
-                <h3 class="team-role-title" style="margin-top:14px;">قائد الفريق ومعماري منظومات السياسات المالية</h3>
+                <h3 class="team-role-title" style="margin-top:14px;">قائد الفريق ومطور المنظومة والنماذج الاقتصادية</h3>
                 <div class="team-member-name" style="margin-top:10px;">د. محمد أمير</div>
                 <span class="team-member-origin">EGYPT // DR. MOHAMED AMIR</span>
               </div>
               <p class="team-scope">
-                معمارية منظومات الرقابة المالية والسياسات الكلية، التحقق الحتمي، وبناء التنفيذ المؤسسي القابل للاعتماد الحكومي.
+                المعماري والمنفذ الوحيد للمنصة البرمجية والنمذجة المالية الكلية وبحوث العمليات وبنية الاسترجاع المؤسسي.
               </p>
               <ul class="team-deliverables">
-                <li><span>تصميم عزل <bdi dir="ltr" class="ltr-inline">Zero-LLM-Math</bdi> ومعايرة المعادلات الست على البيان المالي <bdi dir="ltr" class="ltr-inline">FY 26/27</bdi></span></li>
-                <li><span>هندسة شجرة الفهرسة (<bdi dir="ltr" class="mono-tabular">782</bdi> عقدة) والإثباتات القرمزية عبر <bdi dir="ltr" class="mono-tabular">14</bdi> مؤسسة</span></li>
+                <li><span>بناء المنصة الكاملة (<bdi dir="ltr" class="ltr-inline">FastAPI + Zero-LLM-Math</bdi>) والمعادلات الست ومحرك <bdi dir="ltr" class="ltr-inline">HiGHS</bdi></span></li>
+                <li><span>هندسة شجرة الفهرسة (<bdi dir="ltr" class="mono-tabular">782</bdi> عقدة) والاسترجاع الهجين والإثباتات القرمزية عبر <bdi dir="ltr" class="mono-tabular">14</bdi> مؤسسة</span></li>
                 <li><span>تطوير استوديو المذكرة الوزارية (<bdi dir="ltr" class="mono-tabular">4</bdi> صفحات <bdi dir="ltr" class="ltr-inline">AR / EN</bdi>) والتعديل الجراحي</span></li>
               </ul>
-              <div class="team-footer-tag">FINANCIAL CONTROL // DETERMINISTIC AUDIT</div>
+              <div class="team-footer-tag">SOLE PLATFORM ARCHITECT &amp; MODEL AUTHOR</div>
             </article>
 
             <article class="team-card">
               <div>
                 <div class="team-card-head">
                   <div class="pillar-icon">${ICONS.balanceScale}</div>
-                  <span class="team-role-tag">ROLE 02 // QUANT &amp; OR</span>
+                  <span class="team-role-tag">ROLE 02 // NUMERICAL QA</span>
                 </div>
-                <h3 class="team-role-title" style="margin-top:14px;">مسؤول النمذجة الكمية وبحوث العمليات</h3>
+                <h3 class="team-role-title" style="margin-top:14px;">مسؤول التحقق من الأرقام ومطابقة الجداول</h3>
                 <div class="team-member-name" style="margin-top:10px;">م. أحمد سلطان</div>
                 <span class="team-member-origin">JAPAN // ENG. AHMED SOULTAN</span>
               </div>
               <p class="team-scope">
-                هندسة كيميائية ونمذجة رياضية متقدمة، تحسين بدائل السياسات بمحرك <bdi dir="ltr" class="ltr-inline">HiGHS</bdi>، وموازنات الطاقة والسلع الأساسية.
+                مراجعة الجودة الرقمية بعد البناء ومطابقة الأرقام والوحدات المستخرجة مع تقارير المصادر الرسمية.
               </p>
               <ul class="team-deliverables">
-                <li><span>صياغة نموذج المفاضلة <bdi dir="ltr" class="ltr-inline">HiGHS MILP</bdi> لثني منحنى الدين نحو سقف <bdi dir="ltr" class="mono-tabular">69.5%</bdi></span></li>
-                <li><span>معايرة توازن الطاقة وإحلال المتجددة (<bdi dir="ltr" class="ltr-inline">$200M/yr per 1 GW</bdi>)</span></li>
-                <li><span>تحقق سلاسل القمح وبرنت والفارق المنهجي مع معيار <bdi dir="ltr" class="ltr-inline">GFSM 2014</bdi></span></li>
+                <li><span>التحقق من الجداول المستخرجة والوحدات مقابل ملفات <bdi dir="ltr" class="ltr-inline">PDF</bdi> الأصلية عبر <bdi dir="ltr" class="mono-tabular">14</bdi> مؤسسة</span></li>
+                <li><span>مراجعة أرقام الصفحات المرجعية ومؤشر إحلال الغاز (<bdi dir="ltr" class="ltr-inline">$200M/GW</bdi>) وتباين <bdi dir="ltr" class="ltr-inline">GFSM 2014</bdi></span></li>
+                <li><span>اختبار الحالات الحدية للمدخلات في المحاكي قبل النشر</span></li>
               </ul>
-              <div class="team-footer-tag">CHEMICAL ENG // HIGHS OR // ENERGY BALANCE</div>
+              <div class="team-footer-tag">POST-BUILD NUMERICAL QA // TABLE AUDIT</div>
             </article>
 
             <article class="team-card">
               <div>
                 <div class="team-card-head">
                   <div class="pillar-icon">${ICONS.serverAirgap}</div>
-                  <span class="team-role-tag">ROLE 03 // SECURITY &amp; GOV</span>
+                  <span class="team-role-tag">ROLE 03 // SECURITY QA</span>
                 </div>
-                <h3 class="team-role-title" style="margin-top:14px;">مسؤول أمن النظم وحوكمة البيانات والاستدامة</h3>
+                <h3 class="team-role-title" style="margin-top:14px;">مسؤول مراجعة أمن النظم وجاهزية النشر المحلي</h3>
                 <div class="team-member-name" style="margin-top:10px;">م. محمد شاور</div>
                 <span class="team-member-origin">GERMANY // ENG. MOHAMED SHAWER</span>
               </div>
               <p class="team-scope">
-                هندسة ميكاترونكس وأمن نظم صفري الثقة، حوكمة البيانات وفق قانون <bdi dir="ltr" class="ltr-inline">151/2020</bdi>، واستدامة النشر المؤسسي.
+                مراجعة أمن النظم وجاهزية التشغيل المحلي المعزول بعد البناء والامتثال لقانون <bdi dir="ltr" class="ltr-inline">151/2020</bdi>.
               </p>
               <ul class="team-deliverables">
-                <li><span>تدقيق حوكمة <bdi dir="ltr" class="ltr-inline">Zero-PII</bdi> وسجل المراجعة غير القابل للتلاعب لقانون <bdi dir="ltr" class="ltr-inline">151/2020</bdi></span></li>
-                <li><span>مراجعة بيئة التشغيل المغلق (<bdi dir="ltr" class="ltr-inline">Air-Gap</bdi>) وإفصاح التراخيص <bdi dir="ltr" class="ltr-inline">INQ-TE-2026-13</bdi></span></li>
-                <li><span>تصميم مسار التكامل المستدام مع <bdi dir="ltr" class="ltr-inline">GFMIS</bdi> وموازنة البرامج <bdi dir="ltr" class="ltr-inline">2027/28</bdi></span></li>
+                <li><span>مراجعة قوائم فحص عزل الحاويات والتشغيل المحلي دون اتصال سحابي (<bdi dir="ltr" class="ltr-inline">Air-Gap</bdi>)</span></li>
+                <li><span>تدقيق سجل المراجعة الخالي من البيانات الشخصية (<bdi dir="ltr" class="ltr-inline">Zero-PII</bdi>) وفق قانون <bdi dir="ltr" class="ltr-inline">151/2020</bdi></span></li>
+                <li><span>اعتماد قوائم إفصاح التراخيص مفتوحة المصدر (<bdi dir="ltr" class="ltr-inline">INQ-TE-2026-13</bdi>)</span></li>
               </ul>
-              <div class="team-footer-tag">MECHATRONICS // ZERO-TRUST // LAW 151/2020</div>
+              <div class="team-footer-tag">POST-BUILD SECURITY &amp; DEPLOYMENT REVIEW</div>
             </article>
           </div>
 
@@ -1969,7 +2397,7 @@
 
             <div class="finale-anchors-row">
               <div class="finale-anchor-card">
-                <div class="finale-anchor-title">حسابات في <bdi dir="ltr" class="ltr-token">&lt; 15 ms (8.6 ms)</bdi></div>
+                <div class="finale-anchor-title">حسابات في <bdi dir="ltr" class="ltr-token">&lt; 15 ms (5.6 ms)</bdi></div>
                 <div class="finale-anchor-sub">6 EQUATIONS // HIGHS MILP</div>
               </div>
               <div class="finale-anchor-card">
@@ -2043,7 +2471,7 @@
       theme: 'light',
       title: 'المعمارية الهندسية: عزل Zero-LLM-Math والفهرسة الشجرية',
       render: buildSlide04Html,
-      notes: 'هندسياً عندنا بوابة عزل صارمة اسمها Zero-LLM-Math: يعني النموذج اللغوي ممنوع تماماً يحسب أي رقم. الخطوة الأولى بتستوعب 54 وثيقة وتفهرسها في 782 عقدة شجرية بدون قواعد متجهية مبهمة؛ الخطوة الثانية بتوحد السنة المالية المصرية والميلادية في خزينة SQLite WAL مع سجل 18 تبايناً؛ والخطوة الثالثة في Python وSciPy وHiGHS بتحل المعادلات الست في 8.6 مللي ثانية وتطلع المذكرة ذات الأربع صفحات.'
+      notes: 'هندسياً عندنا بوابة عزل صارمة اسمها Zero-LLM-Math: يعني النموذج اللغوي ممنوع تماماً يحسب أي رقم. الخطوة الأولى بتستوعب 54 وثيقة وتفهرسها في 782 عقدة شجرية بدون قواعد متجهية مبهمة؛ الخطوة الثانية بتوحد السنة المالية المصرية والميلادية في خزينة SQLite WAL مع سجل 18 تبايناً؛ والخطوة الثالثة في Python وSciPy وHiGHS بتحل المعادلات الست في 5.6 مللي ثانية وتطلع المذكرة ذات الأربع صفحات.'
     },
     {
       id: 'slide-05',
@@ -2052,7 +2480,7 @@
       title: 'الهيكل الرياضي المعتمد: 6 معادلات كمية + HiGHS',
       render: buildSlide05Html,
       onMount: mountSlide05Equations,
-      notes: 'تقدروا تضغطوا على أي معادلة من الستة قدامكم لتشوفوا معايرتها الفعلية على بيانات 14 ديسمبر: قانون تطور الدين بيدينا 81.31% في السنة الأولى، وجدار الاستحقاق MTDS بيعكس إعادة تسعير 43% وفوائد إلى إيرادات 70.87%، ومعادلة QMFF بتربط التضخم 15.17% والنمو 4.57%، وسقف المخاطر Skewed-t مع ACI-CQR عند 93.55%، ومحرك HiGHS MILP بيختار بين 3 حزم سياسات، ومؤشر MIDAS اليومي عند 0.781 بيحسب أثر الوقود والطاقة المتجددة يوم بيوم.'
+      notes: 'تقدروا تضغطوا على أي معادلة من الستة قدامكم لتشوفوا معايرتها الفعلية على بيانات 14 ديسمبر: قانون تطور الدين بيدينا 81.23% في السنة الأولى بفائض مثبت 4.81% وفارق i-g +3.79 نقطة، وجدار الاستحقاق MTDS بيعكس إعادة تسعير 43% وفوائد إلى إيرادات ديناميكية 70.01%، ومعادلة QMFF بتربط التضخم 17.03% والنمو 4.38% مع نطاق تحوط 76.5-96.5 دولاراً، وسقف المخاطر Skewed-t مع ACI-CQR عند 93.47% بتغطية تاريخية 85.0%، ومحرك HiGHS بيختار بين 3 حزم سياسات، ومؤشر MIDAS اليومي 22 يوم عند 0.781 (مقابل 0.833 في القاعدة الحية) بيحسب أثر الوقود والطاقة المتجددة يوم بيوم.'
     },
     {
       id: 'slide-06',
@@ -2069,7 +2497,7 @@
       title: 'المحاكاة الفورية: ثني منحنى الدين نحو سقف 69.5%',
       render: buildSlide07Html,
       onMount: mountSlide07Simulator,
-      notes: 'هنا لحظة التشغيل الحي قدام اللجنة: في وضع ما بعد الصندوق 14 ديسمبر بنشوف دين السنة الأولى 81.31% وسقف المخاطر 93.55% وحيز السنة الأولى 1,147.5 مليار جنيه، وبنقدر نحرك منزلق الطاقة المتجددة عشان نشوف وفر الغاز 200 مليون دولار لكل جيجاوات. والأهم إن الرسم اللي تحت بيوضح بالخط الفضي مسار الموازنة (69.32% في 2029/2030)، وبالخط الأحمر مسار الصدمة دون استجابة (76.32%)، وبالخط الأخضر أثر حزمة HiGHS الموصى بها اللي بترجع الدين إلى 69.26% دون سقف 69.5%، مع حيز مالي تراكمي لأربع سنوات بيوصل 7.26 تريليون متخطياً مستهدف 4.8 تريليون.'
+      notes: 'هنا لحظة التشغيل الحي قدام اللجنة بالمحرك الكامل ذي المعاملات السبعة: في وضع ما بعد الصندوق 14 ديسمبر بنشوف دين السنة الأولى 81.23% وسقف المخاطر 93.47% وحيز السنة الأولى 1,189.9 مليار جنيه، وبنقدر نحرك منزلق الطاقة المتجددة عشان نشوف وفر الغاز 200 مليون دولار لكل جيجاوات. والأهم إن الرسم اللي تحت بيوضح بالخط الفضي مسار الموازنة (69.39% في 2029/2030)، وبالخط الأحمر مسار الصدمة دون استجابة (77.20%)، وبالخط الأخضر أثر حزمة HiGHS الموصى بها اللي بترجع الدين إلى 68.30% دون سقف 69.5%، مع حيز مالي تراكمي لأربع سنوات بيوصل 7.37 تريليون متخطياً مستهدف 4.8 تريليون.'
     },
     {
       id: 'slide-08',
@@ -2087,7 +2515,7 @@
       title: 'المذكرة الوزارية: 4 صفحات (عربي / إنجليزي) وتعديل جراحي',
       render: buildSlide09Html,
       onMount: mountSlide09BriefToggle,
-      notes: 'بعد المحاكاة في أقل من ثانية، صانع القرار بيحصل على مذكرة عرض من 11 قسماً مضغوطة باحترافية في 4 صفحات فقط باللغتين العربية والإنجليزية. تقدروا تضغطوا على زر النسخة العربية أو English Parity عشان تشوفوا التطابق الكامل في نفس المرجع 718_852aa6، مع ميزة التعديل الجراحي لكل فقرة منفردة في الاستوديو من غير أي تغيير أو خطأ في الأرقام.'
+      notes: 'بعد المحاكاة في أقل من ثانية، صانع القرار بيحصل على مذكرة عرض من 11 قسماً مضغوطة باحترافية في 4 صفحات فقط باللغتين العربية والإنجليزية. تقدروا تضغطوا على زر النسخة العربية أو English Parity عشان تشوفوا التطابق الكامل في نفس المرجع 622_8626fc، مع ميزة التعديل الجراحي لكل فقرة منفردة في الاستوديو من غير أي تغيير أو خطأ في الأرقام.'
     },
     {
       id: 'slide-10',
@@ -2103,7 +2531,7 @@
       theme: 'dark',
       title: 'نتائج التحقق الفعلي بالأرقام (3b0af07)',
       render: buildSlide11Html,
-      notes: 'الأرقام اللي قدام حضراتكم كلها موثقة في التشغيل الفعلي للمنظومة: زمن حل دون 15 مللي ثانية (8.6 مللي ثانية مرجعياً)، 54 وثيقة عبر 14 مؤسسة، 63 إثباتاً بصرياً بالمربع الأحمر، 782 عقدة فهرسة شجرية، 18 تبايناً مفسراً، مذكرات 4 صفحات عربي وإنجليزي بصفر تحذيرات، واستقلال تشغيلي محلي 100%.'
+      notes: 'الأرقام اللي قدام حضراتكم كلها موثقة في التشغيل الفعلي للمنظومة: زمن حل دون 15 مللي ثانية (5.6 مللي ثانية مرجعياً)، 54 وثيقة عبر 14 مؤسسة، 63 إثباتاً بصرياً بالمربع الأحمر، 782 عقدة فهرسة شجرية، 18 تبايناً مفسراً، مذكرات 4 صفحات عربي وإنجليزي (مرجع 622_8626fc) بصفر تحذيرات، واستقلال تشغيلي محلي 100%.'
     },
     {
       id: 'slide-12',
@@ -2119,7 +2547,7 @@
       theme: 'dark',
       title: 'فريق منسوب المصري واستدامة التشغيل المؤسسي',
       render: buildSlide13Html,
-      notes: 'فريق منسوب يجمع 3 مهندسين مصريين بتكامل واضح في التخصصات: أولاً د. محمد أمير قائد الفريق ومعماري منظومات السياسات المالية من مصر، المسؤول عن معمارية الرقابة المالية والتحقق الحتمي وبناء المنظومة والمذكرات؛ ثانياً م. أحمد سلطان من اليابان مسؤول النمذجة الكمية وبحوث العمليات بخبرته في الهندسة الكيميائية والنمذجة الرياضية وHiGHS وموازنات الطاقة والسلع؛ وثالثاً م. محمد شاور من ألمانيا مسؤول أمن النظم وحوكمة البيانات والاستدامة بخبرته في الميكاترونكس وأمن النظم الصفري الثقة وقانون 151/2020 وتكامل GFMIS. والمنظومة بملكية فكرية مصرية 100% وتكلفة سحابية صفرية.'
+      notes: 'فريق منسوب بيجمع قيادة هندسية واقتصادية موحدة مع مراجعة جودة مستقلة: د. محمد أمير قائد الفريق ومطور المنظومة والنماذج الاقتصادية من مصر، صمم وبنى كامل المنصة البرمجية والمعادلات الست الحتمية ومحرك بحوث العمليات HiGHS والأرشيف الشجري 782 عقدة واستوديو المذكرات؛ بمساندة م. أحمد سلطان من اليابان لمراجعة التحقق من الأرقام ومطابقة الجداول مع ملفات PDF الرسمية، وم. محمد شاور من ألمانيا لمراجعة أمن النظم وجاهزية النشر المحلي المعزول وقانون 151/2020 وتراخيص INQ-TE-2026-13.'
     },
     {
       id: 'slide-14',
@@ -2141,6 +2569,10 @@
     SLIDES: SLIDES,
     DECK_OUTLINE: DECK_OUTLINE,
     ICONS: ICONS
+  };
+  global.MANSOUB_SIM_ENGINE = {
+    computeSimulationState: computeSimulationState,
+    PRESETS: SLIDE07_PRESETS
   };
   global.BOUSLA_DECK_DATA = global.MANSOUB_DECK_DATA;
 })(window);
