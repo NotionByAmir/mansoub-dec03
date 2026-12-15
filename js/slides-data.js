@@ -557,7 +557,7 @@
       source: 'MOF FY 26/27',
       title: 'معادلة <bdi dir="ltr" class="mono-tabular">1</bdi>: قانون تطور الدين ومعادلة بلانشارد',
       desc: 'تتبع الدين المحلي والخارجي بأوزان بداية الفترة (<bdi dir="ltr" class="mono-tabular">26%</bdi> خارجي بداية، <bdi dir="ltr" class="mono-tabular">81.23%</bdi> بالسنة الأولى).',
-      formula: 'd<sub>t</sub> = ((1 + i<sub>d</sub>)/(1 + g))(1&minus;&alpha;)d<sub>t&minus;1</sub> + ((1 + i<sub>f</sub>)(1+&epsilon;)/(1 + g))&alpha;d<sub>t&minus;1</sub> &minus; pb<sub>t</sub> + SFA',
+      formula: 'd<sub>t</sub> = [(1+i<sub>d</sub>)(1&minus;&alpha;) + (1+i<sub>f</sub>)(1+&epsilon;)&alpha;]&thinsp;d<sub>t&minus;1</sub>/(1+g) &minus; pb<sub>t</sub> + SFA',
       inspectorText: 'معايرة 14 ديسمبر: في الأساس i-g = -0.22 pp (دين 69.39% في 2030)، أما في الصدمة i-g = +3.79 pp والفائض المثبت PB* = 4.81% عند دين 81.23%.',
       inspectorMeta: 'FY26/27 DEBT 81.23% // PB* 4.81% // i-g +3.79 pp'
     },
