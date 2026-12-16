@@ -47,6 +47,21 @@
     const lightboxTitle = document.getElementById('lightbox-title');
     const btnCloseLightbox = document.getElementById('btn-close-lightbox');
     const lightboxBackdrop = document.getElementById('lightbox-backdrop');
+    const btnAudioToggle = document.getElementById('btn-audio-toggle');
+    const labelAudioToggle = document.getElementById('label-audio-toggle');
+    const btnAudioTour = document.getElementById('btn-audio-tour');
+    const labelAudioTour = document.getElementById('label-audio-tour');
+    const hudAudioTime = document.getElementById('hud-audio-time');
+    const hudAudioProgressFill = document.getElementById('hud-audio-progress-fill');
+    let audioEl = document.getElementById('deck-audio');
+    if (!audioEl) {
+      audioEl = document.createElement('audio');
+      audioEl.id = 'deck-audio';
+      audioEl.preload = 'none';
+      audioEl.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(audioEl);
+    }
+    audioEl.preload = 'none';
 
     if (exportMode) {
       document.documentElement.classList.add('export-mode');
@@ -89,9 +104,235 @@
     let notesOpen = false;
     let overviewOpen = false;
     let lightboxOpen = false;
+    let audioPlaying = false;
+    let audioErrorMsg = '';
+    let tourActive = false;
+    let tourAdvanceTimer = null;
+    let prefetchedHref = '';
+    let audioPlayGen = 0;
+    const TOUR_ADVANCE_DELAY_MS = 750;
+
+    function formatClock(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const s = Math.floor(sec);
+      return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+    }
+
+    function getAudioSrc(index) {
+      const num = pad2(index + 1);
+      const map = global.MANSOUB_AUDIO_MAP;
+      if (map && typeof map[num] === 'string' && map[num].length > 0) {
+        return map[num];
+      }
+      return `./assets/audio/slide_${num}.mp3`;
+    }
+
+    function prefetchNextAudio(index) {
+      // Skip prefetch in bundled offline mode (base64 already in memory) or on final slide
+      if (global.MANSOUB_AUDIO_MAP || index + 1 >= slides.length) return;
+      const nextSrc = getAudioSrc(index + 1);
+      if (!nextSrc || nextSrc === prefetchedHref) return;
+      prefetchedHref = nextSrc;
+      let link = document.getElementById('deck-audio-prefetch');
+      if (!link) {
+        link = document.createElement('link');
+        link.id = 'deck-audio-prefetch';
+        link.rel = 'prefetch';
+        link.as = 'audio';
+        document.head.appendChild(link);
+      }
+      link.href = nextSrc;
+    }
+
+    function clearTourTimer() {
+      if (tourAdvanceTimer !== null) {
+        clearTimeout(tourAdvanceTimer);
+        tourAdvanceTimer = null;
+      }
+    }
+
+    function syncAudioUI() {
+      if (btnAudioToggle) {
+        btnAudioToggle.classList.toggle('is-playing', audioPlaying);
+        btnAudioToggle.setAttribute('aria-pressed', String(audioPlaying));
+        btnAudioToggle.setAttribute('aria-label', audioPlaying ? 'إيقاف شرح الشريحة' : 'تشغيل شرح الشريحة');
+      }
+      if (labelAudioToggle) {
+        labelAudioToggle.textContent = audioPlaying ? 'إيقاف الشرح' : 'شرح الشريحة';
+      }
+      if (btnAudioTour) {
+        btnAudioTour.classList.toggle('is-touring', tourActive);
+        btnAudioTour.setAttribute('aria-pressed', String(tourActive));
+        btnAudioTour.setAttribute('aria-label', tourActive ? 'إيقاف الجولة الصوتية' : 'تشغيل الجولة الصوتية');
+      }
+      if (labelAudioTour) {
+        labelAudioTour.textContent = tourActive ? 'إيقاف الجولة' : 'جولة صوتية';
+      }
+      if (hudAudioTime) {
+        if (audioErrorMsg) {
+          hudAudioTime.hidden = false;
+          hudAudioTime.classList.add('is-error');
+          hudAudioTime.textContent = audioErrorMsg;
+        } else if (audioPlaying) {
+          hudAudioTime.hidden = false;
+          hudAudioTime.classList.remove('is-error');
+          const cur = formatClock(audioEl.currentTime);
+          const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? formatClock(audioEl.duration) : '--:--';
+          hudAudioTime.textContent = `${cur} / ${dur}`;
+        } else {
+          hudAudioTime.hidden = true;
+          hudAudioTime.classList.remove('is-error');
+          hudAudioTime.textContent = '00:00';
+        }
+      }
+      if (hudAudioProgressFill) {
+        const pct = audioPlaying && Number.isFinite(audioEl.duration) && audioEl.duration > 0
+          ? Math.min(100, (audioEl.currentTime / audioEl.duration) * 100)
+          : 0;
+        hudAudioProgressFill.style.width = `${pct.toFixed(1)}%`;
+      }
+    }
+
+    function disengageTour() {
+      clearTourTimer();
+      if (tourActive) {
+        tourActive = false;
+        syncAudioUI();
+      }
+    }
+
+    function stopAudio(opts) {
+      const resetTime = !opts || opts.resetTime !== false;
+      const clearError = !opts || opts.clearError !== false;
+      audioPlayGen += 1;
+      clearTourTimer();
+      audioPlaying = false;
+      if (clearError) audioErrorMsg = '';
+      try {
+        audioEl.pause();
+        if (resetTime && audioEl.readyState > 0) {
+          audioEl.currentTime = 0;
+        }
+      } catch (_) {
+        // Ignore media reset errors before metadata loads
+      }
+      syncAudioUI();
+    }
+
+    function playCurrentSlide() {
+      clearTourTimer();
+      audioErrorMsg = '';
+      const gen = ++audioPlayGen;
+      const slideIdx = currentIndex;
+      const src = getAudioSrc(slideIdx);
+
+      if (audioEl.getAttribute('data-loaded-src') !== src) {
+        audioEl.setAttribute('data-loaded-src', src);
+        audioEl.src = src;
+        try {
+          audioEl.load();
+        } catch (_) {
+          // Proceed to play attempt
+        }
+      } else if (audioEl.ended && audioEl.readyState > 0) {
+        try {
+          audioEl.currentTime = 0;
+        } catch (_) {}
+      }
+
+      audioPlaying = true;
+      syncAudioUI();
+      prefetchNextAudio(slideIdx);
+
+      let playPromise;
+      try {
+        playPromise = audioEl.play();
+      } catch (err) {
+        if (gen !== audioPlayGen) return;
+        audioPlaying = false;
+        tourActive = false;
+        audioErrorMsg = 'تعذر تشغيل الصوت. اضغط لإعادة المحاولة.';
+        syncAudioUI();
+        return;
+      }
+
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          if (gen !== audioPlayGen) {
+            try { audioEl.pause(); } catch (_) {}
+            return;
+          }
+          audioPlaying = true;
+          audioErrorMsg = '';
+          syncAudioUI();
+        }).catch(() => {
+          if (gen !== audioPlayGen) return;
+          audioPlaying = false;
+          tourActive = false;
+          audioErrorMsg = 'تعذر تشغيل الصوت. اضغط لإعادة المحاولة.';
+          syncAudioUI();
+        });
+      }
+    }
+
+    function toggleSlideAudio() {
+      if (audioPlaying) {
+        disengageTour();
+        stopAudio({ resetTime: false });
+      } else {
+        disengageTour();
+        playCurrentSlide();
+      }
+    }
+
+    function toggleGuidedTour() {
+      if (tourActive) {
+        disengageTour();
+        stopAudio({ resetTime: false });
+      } else {
+        tourActive = true;
+        playCurrentSlide();
+      }
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (audioPlaying) syncAudioUI();
+    });
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (audioPlaying) syncAudioUI();
+    });
+
+    audioEl.addEventListener('ended', () => {
+      const endedSlideIdx = currentIndex;
+      audioPlaying = false;
+      if (hudAudioProgressFill) hudAudioProgressFill.style.width = '100%';
+      if (tourActive && endedSlideIdx < slides.length - 1) {
+        clearTourTimer();
+        syncAudioUI();
+        tourAdvanceTimer = setTimeout(() => {
+          tourAdvanceTimer = null;
+          if (!tourActive || currentIndex !== endedSlideIdx) return;
+          goTo(currentIndex + 1, 'next', { fromTour: true });
+          playCurrentSlide();
+        }, TOUR_ADVANCE_DELAY_MS);
+      } else {
+        tourActive = false;
+        syncAudioUI();
+      }
+    });
+
+    audioEl.addEventListener('error', () => {
+      if (!audioPlaying && !tourActive) return;
+      audioPlaying = false;
+      tourActive = false;
+      audioErrorMsg = 'ملف الصوت غير متاح. اضغط لإعادة المحاولة.';
+      syncAudioUI();
+    });
 
     function openLightbox(src, title) {
       if (!lightboxModal || !lightboxImg) return;
+      disengageTour();
       lightboxImg.src = src;
       if (lightboxTitle) lightboxTitle.textContent = title || 'معاينة الإثبات البصري';
       lightboxOpen = true;
@@ -110,6 +351,21 @@
     global.BouslaLightbox = {
       open: openLightbox,
       close: closeLightbox
+    };
+
+    global.MansoubAudio = {
+      getState: () => ({
+        slideIndex: currentIndex,
+        playing: audioPlaying,
+        paused: audioEl.paused,
+        tourActive,
+        srcLoaded: audioEl.getAttribute('data-loaded-src') ? true : false,
+        isEmbedded: Boolean(global.MANSOUB_AUDIO_MAP),
+        error: audioErrorMsg,
+        audioElementCount: document.querySelectorAll('audio').length
+      }),
+      stop: () => stopAudio({ resetTime: true }),
+      disengageTour
     };
 
     // Parse initial hash if present (#slide=2 or #2)
@@ -201,11 +457,19 @@
       }
     }
 
-    function goTo(targetIndex, directionHint) {
+    function goTo(targetIndex, directionHint, opts) {
       if (slides.length === 0) return;
+      const fromTour = Boolean(opts && opts.fromTour);
       const clamped = Math.max(0, Math.min(slides.length - 1, targetIndex));
       if (clamped === currentIndex && slideElements[clamped].classList.contains('is-active')) {
         return;
+      }
+
+      if (!fromTour) {
+        disengageTour();
+        stopAudio({ resetTime: true });
+      } else {
+        stopAudio({ resetTime: true });
       }
 
       const prevIdx = currentIndex;
@@ -285,18 +549,59 @@
       }
     });
 
-    if (btnNext) btnNext.addEventListener('click', goNext);
-    if (btnPrev) btnPrev.addEventListener('click', goPrev);
+    if (btnNext) btnNext.addEventListener('click', () => { disengageTour(); goNext(); });
+    if (btnPrev) btnPrev.addEventListener('click', () => { disengageTour(); goPrev(); });
     if (btnNotes) btnNotes.addEventListener('click', () => toggleNotes());
     if (btnOverview) btnOverview.addEventListener('click', () => toggleOverview());
     if (btnFullscreen) btnFullscreen.addEventListener('click', toggleFullscreen);
+    if (btnAudioToggle) btnAudioToggle.addEventListener('click', toggleSlideAudio);
+    if (btnAudioTour) btnAudioTour.addEventListener('click', toggleGuidedTour);
     if (btnCloseOverview) btnCloseOverview.addEventListener('click', () => toggleOverview(false));
     if (btnCloseNotes) btnCloseNotes.addEventListener('click', () => toggleNotes(false));
     if (btnCloseLightbox) btnCloseLightbox.addEventListener('click', closeLightbox);
     if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
 
+    // Disengage Guided Tour auto-advance when judge interacts with Slide 05/07/08/09 controls
+    const INTERACTIVE_TOUR_CANCEL_SELECTOR = [
+      '[data-eq-idx]',
+      '#sim-brent',
+      '#sim-rate',
+      '#sim-fx',
+      '#sim-gw',
+      '[data-preset]',
+      '[data-bundle]',
+      '[data-proof-tab]',
+      '[data-lightbox-src]',
+      '.proof-hero-frame',
+      '[data-brief-lang]'
+    ].join(', ');
+
+    function maybeCancelTourFromTarget(target) {
+      if (tourActive && target && target.closest && target.closest(INTERACTIVE_TOUR_CANCEL_SELECTOR)) {
+        disengageTour();
+      }
+    }
+
+    stage.addEventListener('click', (e) => maybeCancelTourFromTarget(e.target), true);
+    stage.addEventListener('input', (e) => maybeCancelTourFromTarget(e.target), true);
+    stage.addEventListener('change', (e) => maybeCancelTourFromTarget(e.target), true);
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        maybeCancelTourFromTarget(e.target);
+      }
+    }, true);
+
+    function isEditableTarget(target) {
+      if (!target) return false;
+      const tag = target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (target.isContentEditable) return true;
+      if (target.closest && target.closest('[contenteditable="true"], [contenteditable=""]')) return true;
+      return false;
+    }
+
     document.addEventListener('keydown', function (e) {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      if (isEditableTarget(e.target)) {
         return;
       }
 
@@ -317,6 +622,11 @@
         return;
       }
 
+      // Never intercept browser/system modifier chords (e.g., Ctrl+A, Cmd+T, Alt+F)
+      if (e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+      }
+
       // RTL Navigation: ArrowLeft = Next, ArrowRight = Prev
       if (key === 'ArrowLeft') {
         e.preventDefault();
@@ -325,6 +635,9 @@
         e.preventDefault();
         goPrev();
       } else if (key === ' ' || key === 'Spacebar') {
+        if (e.target && e.target.closest && e.target.closest('button, a, [data-bundle], [data-lightbox-src]')) {
+          return;
+        }
         e.preventDefault();
         if (e.shiftKey) goPrev();
         else goNext();
@@ -334,6 +647,12 @@
       } else if (key === 'End') {
         e.preventDefault();
         goTo(slides.length - 1, 'next');
+      } else if (lower === 'a') {
+        e.preventDefault();
+        toggleSlideAudio();
+      } else if (lower === 't') {
+        e.preventDefault();
+        toggleGuidedTour();
       } else if (lower === 'f') {
         e.preventDefault();
         toggleFullscreen();

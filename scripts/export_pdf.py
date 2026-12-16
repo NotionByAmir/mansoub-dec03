@@ -144,6 +144,21 @@ def build_standalone_html() -> Path:
 
     js_slides_inlined = replace_img_paths(js_slides)
 
+    # Inline mastered slide narration MP3s (01..14) as base64 map for offline HTML
+    import json
+    audio_map: dict[str, str] = {}
+    audio_dir = ROOT_DIR / "assets" / "audio"
+    for n in range(1, 15):
+        mp3_path = audio_dir / f"slide_{n:02d}.mp3"
+        if mp3_path.exists():
+            b64 = base64.b64encode(mp3_path.read_bytes()).decode("ascii")
+            audio_map[f"{n:02d}"] = f"data:audio/mpeg;base64,{b64}"
+    audio_script = (
+        f"<script>\nwindow.MANSOUB_AUDIO_MAP = {json.dumps(audio_map, ensure_ascii=True)};\n</script>\n"
+        if audio_map
+        else ""
+    )
+
     # Escape </script> inside inline JS blocks defensively
     safe = lambda s: s.replace("</script>", "<\\/script>")
 
@@ -165,7 +180,7 @@ def build_standalone_html() -> Path:
     )
     html = html.replace(
         '<script src="./js/deck-engine.js"></script>',
-        f"<script>\n{safe(js_engine)}\n</script>",
+        f"{audio_script}<script>\n{safe(js_engine)}\n</script>",
     )
 
     HTML_STANDALONE.write_text(html, encoding="utf-8")
